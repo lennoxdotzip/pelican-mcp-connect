@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6]
+
+Security fixes from two code reviews. Updating is recommended, above all if agents have the admin area.
+
+### Bug Fixes
+
+* **admin:** `admin_write` no longer changes the email of a user, sets a password for a new one, or changes the address of a node or database host. The first could take over an account, the last made the panel send a stored secret to another machine.
+* **admin:** `admin_read` no longer accepts `include`, which could show the passwords of databases
+* **servers:** `get_server_activity` leaves out details, such as console commands, if the connection does not have their area
+* **servers:** a search for `!` works
+* **oauth:** allowing an agent requires two-factor authentication to be set up, if the panel does
+* **oauth:** failed attempts from an IP address no longer block valid tokens from the same one
+* **oauth:** applications that registered without anyone signing in are removed after a week, and limited in number
+* **oauth:** redirect addresses have to be plain ASCII, so the consent page can't show a look-alike name
+
+### Continuous Integration
+
+* pin actions to commits, and test releases only against the released panel
+
 ## [1.0.5]
 
 ### Features

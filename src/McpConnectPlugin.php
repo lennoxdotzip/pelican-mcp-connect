@@ -3,6 +3,7 @@
 namespace Lennoxdotzip\McpConnect;
 
 use App\Contracts\Plugins\HasPluginSettings;
+use App\Http\Middleware\RequireTwoFactorAuthentication;
 use App\Traits\EnvironmentWriterTrait;
 use Filament\Contracts\Plugin;
 use Filament\Forms\Components\Radio;
@@ -32,7 +33,9 @@ final class McpConnectPlugin implements HasPluginSettings, Plugin
 
         if ($panel->getId() === 'app') {
             // Behind the panel's own login, including two-factor authentication.
-            $panel->authenticatedRoutes(fn () => Route::get(Settings::PATH . '/authorize', Authorize::class)->name('mcp-connect.authorize'));
+            $panel->authenticatedRoutes(fn () => Route::get(Settings::PATH . '/authorize', Authorize::class)
+                ->middleware(RequireTwoFactorAuthentication::class)
+                ->name('mcp-connect.authorize'));
         }
     }
 

@@ -77,6 +77,16 @@ final class Connection extends Model
         $query->whereHas('tokens')->where(fn (Builder $query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()));
     }
 
+    /**
+     * The applications that are signed in somewhere, for a subquery.
+     *
+     * @return Builder<self>
+     */
+    public static function clientIds(): Builder
+    {
+        return self::query()->whereNotNull('client_id')->select('client_id');
+    }
+
     public function isPersonalToken(): bool
     {
         return $this->client_id === null;

@@ -28,10 +28,11 @@ final class PruneCommand extends Command
             ->delete();
 
         // Applications remember their registration, so it is kept longer than the last sign-in.
-        $clients = Client::query()
-            ->where(fn (Builder $query) => $query->whereNull('last_used_at')->orWhere('last_used_at', '<', now()->subDays(Settings::idleDays() + 90)))
-            ->whereNotIn('id', Connection::query()->whereNotNull('client_id')->select('client_id'))
-            ->delete();
+        $clients = Client::unused()->where('created_at', '<', now()->subWeek())->delete()
+            + Client::query()
+                ->where('last_used_at', '<', now()->subDays(Settings::idleDays() + 90))
+                ->whereNotIn('id', Connection::clientIds())
+                ->delete();
 
         $this->info("Removed $connections connections and $clients applications.");
 

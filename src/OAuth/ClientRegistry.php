@@ -9,6 +9,9 @@ final readonly class ClientRegistry
 {
     private const int MAX_REDIRECT_URIS = 10;
 
+    /** Anyone can register, so applications that nobody signed in with make room for new ones. */
+    private const int MAX_UNUSED = 2000;
+
     public function __construct(private MetadataFetcher $fetcher) {}
 
     /**
@@ -20,11 +23,18 @@ final readonly class ClientRegistry
      */
     public function register(array $metadata): Client
     {
-        return Client::query()->create([
+        $client = Client::query()->create([
             'identifier' => 'mcp_' . Str::random(32),
-            'last_used_at' => now(),
             ...self::attributes($metadata),
         ]);
+
+        $newest = Client::unused()->orderByDesc('id')->skip(self::MAX_UNUSED)->value('id');
+
+        if ($newest !== null) {
+            Client::unused()->where('id', '<=', $newest)->delete();
+        }
+
+        return $client;
     }
 
     /**

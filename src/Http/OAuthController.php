@@ -57,7 +57,8 @@ final readonly class OAuthController
 
     public function register(Request $request): JsonResponse
     {
-        return $this->handle($request, 'register', 20, function () use ($request) {
+        return $this->handle(function () use ($request) {
+            self::limit($request, 'register', 20);
             $client = $this->clients->register($request->json()->all());
 
             return new JsonResponse([
@@ -74,11 +75,11 @@ final readonly class OAuthController
 
     public function token(Request $request): JsonResponse
     {
-        return $this->handle($request, 'token', 120, function () use ($request) {
+        return $this->handle(function () use ($request) {
             $clientId = self::parameter($request, 'client_id');
             AuthorizationRequest::checkResource($request->post('resource'));
 
-            return new JsonResponse(match ($request->post('grant_type')) {
+            $grant = fn (): array => match ($request->post('grant_type')) {
                 'authorization_code' => $this->tokens->exchangeCode(
                     self::parameter($request, 'code'),
                     $clientId,
@@ -87,13 +88,22 @@ final readonly class OAuthController
                 ),
                 'refresh_token' => $this->tokens->refresh(self::parameter($request, 'refresh_token'), $clientId),
                 default => throw new OAuthException('unsupported_grant_type', 'Use authorization_code or refresh_token.'),
-            });
+            };
+
+            try {
+                return new JsonResponse($grant());
+            } catch (OAuthException $exception) {
+                // Only failures are limited, so nobody can keep others from signing in.
+                self::limit($request, 'token', 120);
+
+                throw $exception;
+            }
         });
     }
 
     public function revoke(Request $request): JsonResponse
     {
-        return $this->handle($request, 'revoke', 60, function () use ($request) {
+        return $this->handle(function () use ($request) {
             $clientId = $request->post('client_id');
             $this->tokens->revoke(self::parameter($request, 'token'), is_string($clientId) ? $clientId : null);
 
@@ -102,16 +112,9 @@ final readonly class OAuthController
     }
 
     /** @param  Closure(): JsonResponse  $callback */
-    private function handle(Request $request, string $name, int $perMinute, Closure $callback): JsonResponse
+    private function handle(Closure $callback): JsonResponse
     {
-        $key = "mcp-connect:$name:" . $request->ip();
-
         try {
-            if (RateLimiter::tooManyAttempts($key, $perMinute)) {
-                throw new OAuthException('temporarily_unavailable', 'Too many requests. Try again in a minute.', 429);
-            }
-
-            RateLimiter::hit($key);
             $response = $callback();
         } catch (OAuthException $exception) {
             $response = new JsonResponse([
@@ -121,6 +124,18 @@ final readonly class OAuthController
         }
 
         return $response->header('Cache-Control', 'no-store');
+    }
+
+    /** @throws OAuthException */
+    private static function limit(Request $request, string $name, int $perMinute): void
+    {
+        $key = "mcp-connect:$name:" . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($key, $perMinute)) {
+            throw new OAuthException('temporarily_unavailable', 'Too many requests. Try again in a minute.', 429);
+        }
+
+        RateLimiter::hit($key);
     }
 
     /** @throws OAuthException */

@@ -2,6 +2,7 @@
 
 namespace Lennoxdotzip\McpConnect\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -26,6 +27,16 @@ final class Client extends Model
             'fetched_at' => 'datetime',
             'last_used_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Registered, but nobody ever signed in with it.
+     *
+     * @return Builder<self>
+     */
+    public static function unused(): Builder
+    {
+        return self::query()->whereNull('last_used_at')->whereNotIn('id', Connection::clientIds());
     }
 
     /** Described by a document on the client's own domain, so the domain is known to be its own. */

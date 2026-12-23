@@ -29,8 +29,18 @@ Every area has two levels: *Read* and *Manage*. *Manage* includes *Read*.
 | Users of a server | `list_subusers` | `invite_subuser`, `update_subuser`, `remove_subuser` |
 | Admin area | `admin_read` | `admin_write` |
 
-The admin tools can't read the configuration of nodes (it contains their token), and can't touch plugins,
-webhooks or roles. Otherwise an agent could give itself more rights.
+The admin tools leave out what would give an agent more rights than it was granted, or show it a secret:
+
+- the configuration of nodes (it contains their token) and the passwords of databases
+- plugins, webhooks and roles
+- the password of a user, and changing the email of an existing one
+- changing the address of an existing node or database host, because the panel would send its secret there
+
+`get_server_activity` shows every entry, but the details of an entry only if the connection has the area it
+belongs to. The commands typed in the console need *Console*, for example.
+
+What an agent changes through the admin area is in the panel's activity log, with the user and the agent. The
+panel does not log the ports (allocations) of nodes, whoever changes them.
 
 ## Resource packs
 
@@ -56,12 +66,14 @@ of the conversation. As on the plugin's own page, only Minecraft servers are sup
   metadata document (their id is a URL) or register themselves. Both only gives them a name; access needs a
   user who allows it.
 - **Allowing an agent** always takes a click by a signed-in user. The page shows where the browser is sent
-  afterwards and can't be embedded in other websites.
+  afterwards and can't be embedded in other websites. If the panel requires two-factor authentication, it has to
+  be set up first.
 - **Tokens** are stored as hashes. Refresh tokens change with every use, and if an old one shows up again
   later, the whole connection ends.
 - **A new password** ends all browser sign-ins of agents. Personal tokens stay valid, like API keys. Delete them
   in the MCP tab.
 - **Metadata documents** are only loaded from public addresses, without following redirects.
+- **Limits per IP address** apply to new registrations and to failed attempts, never to a valid token.
 - **Panel permissions** are enforced by the panel: most tools call its client API as the user. The few things
   that API does not offer check the same permissions themselves.
 
@@ -73,5 +85,5 @@ access**.
 
 ## Clean-up
 
-`php artisan mcp-connect:prune` removes expired connections and applications nobody uses. It runs daily
-through the panel's scheduler.
+`php artisan mcp-connect:prune` removes expired connections and applications nobody uses, including those
+that registered more than a week ago without anyone signing in. It runs daily through the panel's scheduler.

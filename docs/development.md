@@ -44,5 +44,5 @@ vendor/bin/phpstan analyse -c plugins/mcp-connect/phpstan.neon
 
 ## Releasing
 
-Update `version` in `plugin.json` and add a section to `CHANGELOG.md`. Then commit, tag and push, e.g.
+Update `version` in `plugin.json` and `package.json`, and add a section to `CHANGELOG.md`. Then commit, tag and push, e.g.
 `git tag v1.2.3 && git push origin main v1.2.3`. The workflow runs all checks and publishes the zip.

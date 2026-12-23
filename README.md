@@ -17,7 +17,8 @@ then works with all your servers, with your rights and never more than that.
   copy. For agents without a browser there are personal tokens.
 - **An MCP tab in the profile** shows every connected agent. Limit each one to certain areas and servers,
   change that later, or disconnect it.
-- **Roles decide who has MCP.** Without the permission there is no tab, no sign-in and no access.
+- **Roles decide who has MCP.** Without the permission there is no tab, no sign-in and no access. You can also
+  open it to every user in the settings.
 - **55 tools** for power, console, files, backups, databases, schedules, ports, settings, users and the admin
   area. An agent only sees the ones it may use.
 - **The activity log** names the agent behind each action, and can show only what agents did.
@@ -30,6 +31,8 @@ then works with all your servers, with your rights and never more than that.
 
 - Pelican Panel 1.0
 - `APP_URL` in the panel's `.env` is the address you open the panel with, including `https://`
+- If the panel is behind a reverse proxy, `TRUSTED_PROXIES` in the `.env` contains its address. Otherwise all
+  users seem to have the same IP address and share the limits for new sign-ins.
 - For claude.ai and other agents in the cloud, the panel has to be reachable from the internet
 
 ## Installation
@@ -70,7 +73,7 @@ claude mcp add --transport http pelican https://panel.example.com/mcp --header "
 
 An action needs all of these to be allowed:
 
-1. **The role** of the user has the MCP permission.
+1. **The role** of the user has the MCP permission, unless the settings allow MCP for everyone.
 2. **The connection** was granted the area and the server.
 3. **The user** may do it on this server, just like in the panel itself.
 

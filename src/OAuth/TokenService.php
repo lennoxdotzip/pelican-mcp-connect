@@ -67,6 +67,7 @@ final class TokenService
             $row->update(['used_at' => now()]);
             $connection = Connection::query()->findOrFail($row->connection_id);
             $connection->update(['last_used_at' => now()]);
+            $client->update(['last_used_at' => now()]);
 
             return $this->issuePair($connection);
         }, 3);

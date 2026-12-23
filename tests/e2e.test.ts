@@ -26,6 +26,9 @@ function php(code: string): string {
     return result.stdout.toString();
 }
 
+/** The tests sign in more often than a person does in a minute. */
+const resetLimits = () => php('Cache::flush();');
+
 beforeAll(async () => {
     ids = JSON.parse(php(readFileSync(join(import.meta.dir, 'seed.php'), 'utf8')));
     wings.setTokenId(ids.tokenId);
@@ -58,7 +61,7 @@ describe('discovery', () => {
     });
 
     test('dangerous redirect URIs cannot be registered', async () => {
-        for (const uri of ['javascript:alert(1)', 'http://evil.example/cb', 'https://a.example/#x', 'data:text/html,x', 'https://user@a.example/', '//a.example']) {
+        for (const uri of ['javascript:alert(1)', 'http://evil.example/cb', 'https://a.example/#x', 'data:text/html,x', 'https://user@a.example/', '//a.example', 'https://clаude.ai/cb', 'https://%D0%B0.example/cb', `https://a.example/${'x'.repeat(500)}`]) {
             expect((await post('/register', { redirect_uris: [uri] }, false)).body.error).toBe('invalid_redirect_uri');
         }
         expect((await post('/register', { redirect_uris: ['cursor://anysphere.cursor-mcp/oauth/callback', 'https://claude.ai/api/mcp/auth_callback'] }, false)).status).toBe(201);
@@ -109,6 +112,50 @@ describe('sign-in', () => {
             expect(page.html).toContain('The client metadata');
         }
     });
+
+    test('two-factor authentication has to be set up first if the panel requires it', async () => {
+        const url = authorizeUrl(await register(), pkce().challenge);
+        const env = (value: string) => php(`file_put_contents(base_path('.env'), preg_replace('/^APP_2FA_REQUIRED=.*\\R?/m', '', file_get_contents(base_path('.env'))) . '${value}');`);
+        env('\nAPP_2FA_REQUIRED=2\n');
+        try {
+            const { response } = await member.open(url);
+            expect(response.status).toBe(302);
+            expect(response.headers.get('location')).toContain('multi-factor');
+        } finally {
+            env('');
+        }
+        expect((await member.open(url)).response.status).toBe(200);
+    });
+
+    test('failed attempts do not block valid tokens', async () => {
+        const { clientId, refresh, mcp } = await signIn(member);
+        // One after the other, because the file cache does not count parallel requests reliably.
+        const untilLimited = async (attempt: () => Promise<{ status: number }>) => {
+            for (let i = 0; i < 200; i++) {
+                if ((await attempt()).status === 429) return true;
+            }
+            return false;
+        };
+        expect(await untilLimited(() => new Mcp('wrong').raw({ id: 1, method: 'ping' }))).toBe(true);
+        expect((await mcp.raw({ id: 1, method: 'ping' })).status).toBe(200);
+        const grant = (token: string) => post('/token', { grant_type: 'refresh_token', refresh_token: token, client_id: clientId });
+        expect(await untilLimited(() => grant('wrong'))).toBe(true);
+        expect((await grant(refresh)).status).toBe(200);
+        resetLimits();
+    }, 30_000);
+
+    test('registrations nobody uses make room for new ones', async () => {
+        const used = await signIn(member);
+        const count = () => Number(php("echo Lennoxdotzip\\McpConnect\\Models\\Client::unused()->count();"));
+        php("foreach (range(1, 21) as $i) DB::table('mcp_connect_clients')->insert(array_map(fn ($n) => ['identifier' => \"flood_{$i}_$n\", 'name' => 'flood', 'redirect_uris' => '[]', 'created_at' => now()->subDays(8)], range(1, 100)));");
+        expect(count()).toBeGreaterThan(2000);
+        const fresh = await register();
+        expect(count()).toBe(2000);
+        php("Artisan::call('mcp-connect:prune');");
+        expect(php("echo DB::table('mcp_connect_clients')->where('name', 'flood')->count();")).toBe('0');
+        expect(php(`echo DB::table('mcp_connect_clients')->whereIn('identifier', ['${used.clientId}', '${fresh}'])->count();`)).toBe('2');
+        expect((await used.mcp.raw({ id: 1, method: 'ping' })).status).toBe(200);
+    }, 20_000);
 
     test('a wrong verifier does not get a token', async () => {
         const clientId = await register();
@@ -219,6 +266,12 @@ describe('tools', () => {
         expect(servers[0]).toMatchObject({ id: ids.lobby, state: 'running', game: 'Paper', address: '10.0.0.1:25565' });
         expect((await mcp.call('list_servers', { search: 'SURV' })).json().servers).toHaveLength(1);
         expect((await mcp.call('list_servers', { search: '%' })).json().servers).toHaveLength(0);
+        expect((await mcp.call('list_servers', { search: '!' })).json().servers).toHaveLength(0);
+        php(`App\\Models\\Server::query()->whereKey(${ids.lobbyId})->update(['description' => 'Join now! 100%_\\\\o/']);`);
+        for (const search of ['now!', '100%_', '\\o/']) {
+            expect([search, (await mcp.call('list_servers', { search })).json().servers.length]).toEqual([search, 1]);
+        }
+        php(`App\\Models\\Server::query()->whereKey(${ids.lobbyId})->update(['description' => '']);`);
         const details = (await mcp.call('get_server', { server: 'Lobby' })).json();
         expect(details.live.current_state).toBe('running');
         expect((await mcp.call('get_server', { server: ids.foreign })).isError).toBe(true);
@@ -402,6 +455,20 @@ describe('tools', () => {
         }
     });
 
+    test('details of the activity need the area they belong to', async () => {
+        php(`foreach (['server:console.command' => ['command' => 'secret-command'], 'server:startup.edit' => ['new' => 'secret-value'], 'audit:server.update' => ['new' => 'secret-audit']] as $event => $properties) App\\Facades\\Activity::event($event)->subject(App\\Models\\Server::query()->find(${ids.lobbyId}))->property($properties + ['mcp' => 'Some agent'])->log();`);
+        const seen = async (levels: Record<string, string>) => {
+            const session = await signIn(member, custom({ servers: 'read', ...levels }));
+            const { text } = await session.mcp.call('get_server_activity', { server: ids.lobby, limit: 100 });
+            expect(text).toContain('server:console.command');
+            expect(text).toContain('Some agent');
+            return ['secret-command', 'secret-value', 'secret-audit'].filter((secret) => text.includes(secret));
+        };
+        expect(await seen({})).toEqual([]);
+        expect(await seen({ console: 'read' })).toEqual(['secret-command']);
+        expect(await seen({ settings: 'read' })).toEqual(['secret-value']);
+    });
+
     test('bad arguments are explained', async () => {
         expect((await mcp.call('get_server')).text).toBe('The argument "server" is missing.');
         expect((await mcp.call('get_server', { server: 1 })).text).toContain('must be of type string');
@@ -410,6 +477,8 @@ describe('tools', () => {
 });
 
 describe('limits', () => {
+    beforeAll(() => void resetLimits());
+
     test('subuser permissions of the panel apply', async () => {
         const { mcp } = await signIn(member);
         const server = ids.shared;
@@ -486,9 +555,33 @@ describe('limits', () => {
             expect((await mcp.call('admin_write', { method, path, body: {} })).text).toContain('not available here');
         }
         expect((await mcp.call('admin_write', { method: 'PATCH', path: `/users/${ids.memberId}`, body: { password: 'x' } })).text).toContain('Passwords');
+        expect((await mcp.call('admin_write', { method: 'POST', path: '/users', body: { email: 'x@example.com', username: 'x', password: 'x' } })).text).toContain('Passwords');
         const created = await mcp.call('admin_write', { method: 'POST', path: '/users', body: { email: 'made@example.com', username: 'made' } });
         expect(created.json().username).toBe('made');
         expect((await mcp.call('admin_write', { method: 'POST', path: '/users', body: {} })).text).toContain('email');
+        expect((await mcp.call('admin_read', { path: `/servers/${ids.lobbyId}/databases`, query: { include: 'password' } })).text).toContain('Not available in query: include');
+        // Accounts and stored secrets can't be redirected, but the current values are accepted.
+        const change = (path: string, body: object) => mcp.call('admin_write', { method: 'PATCH', path, body });
+        const user = { email: 'member@example.com', username: 'member' };
+        expect((await change(`/users/${ids.memberId}`, { ...user, email: 'thief@example.com' })).text).toContain('"email" can only be changed in the panel');
+        expect((await change(`/users/${ids.memberId}`, { ...user, timezone: 'Europe/Berlin' })).isError).toBe(false);
+        expect(php(`echo App\\Models\\User::query()->find(${ids.memberId})->timezone;`)).toBe('Europe/Berlin');
+        const node = JSON.parse(php(`echo App\\Models\\Node::query()->find(${ids.node})->toJson();`));
+        for (const changed of [{ fqdn: 'thief.example.com' }, { scheme: 'https' }, { daemon_connect: 1234 }, { fqdn: ['thief.example.com'] }, { fqdn: null }]) {
+            expect((await change(`/nodes/${ids.node}`, { ...node, ...changed })).text).toContain('can only be changed in the panel');
+        }
+        const renamed = await change(`/nodes/${ids.node}`, { ...node, name: 'Test node 2' });
+        expect(renamed.json().name).toBe('Test node 2');
+        const host = php("DB::table('database_hosts')->delete(); echo DB::table('database_hosts')->insertGetId(['name' => 'db', 'host' => '127.0.0.1', 'port' => 3306, 'username' => 'u', 'password' => encrypt('p')]);").trim();
+        for (const changed of [{ host: 'thief.example.com' }, { port: 3307 }]) {
+            expect((await change(`/database-hosts/${host}`, { name: 'db', host: '127.0.0.1', port: 3306, username: 'u', ...changed })).text).toContain('can only be changed in the panel');
+        }
+        php("DB::table('database_hosts')->delete();");
+        // The panel logs all of this itself, and the entry names the agent.
+        const log = JSON.parse(php("echo App\\Models\\ActivityLog::query()->where('event', 'like', 'audit:%')->with('actor')->get()->map(fn ($log) => [$log->event, $log->actor?->username, $log->properties['mcp'] ?? null])->toJson();"));
+        for (const event of ['audit:user.create', 'audit:user.update', 'audit:node.update']) {
+            expect(log).toContainEqual([event, 'root', 'Test client']);
+        }
         expect((await mcp.call('list_servers')).json().servers).toHaveLength(4);
         const own = await signIn(root, { 'data.preset': 'manage', 'data.server_access': 'own' });
         expect((await own.mcp.call('list_servers')).json().servers.map((server: any) => server.name)).toEqual(['Foreign', 'Shared']);
@@ -501,6 +594,8 @@ describe('limits', () => {
 });
 
 describe('roles', () => {
+    beforeAll(() => void resetLimits());
+
     test('without the permission there is no tab and no sign-in', async () => {
         const outsider = await new Browser().login('outsider');
         const marker = 'Connect an agent';

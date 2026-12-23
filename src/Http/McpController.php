@@ -86,16 +86,18 @@ final readonly class McpController
     private function authenticate(Request $request): Connection|JsonResponse
     {
         $token = $request->bearerToken();
-        $failures = 'mcp-connect:failed:' . $request->ip();
-
-        if (RateLimiter::tooManyAttempts($failures, self::FAILED_LOGINS_PER_MINUTE)) {
-            return self::throttled(RateLimiter::availableIn($failures));
-        }
-
         $connection = $token === null || $token === '' ? null : $this->tokens->authenticate($token);
 
         if ($connection === null) {
             if ($token !== null && $token !== '') {
+                // Only failures are limited. Behind a proxy that the panel does not trust, everyone has
+                // the same address, and nobody may lock out those with a valid token.
+                $failures = 'mcp-connect:failed:' . $request->ip();
+
+                if (RateLimiter::tooManyAttempts($failures, self::FAILED_LOGINS_PER_MINUTE)) {
+                    return self::throttled(RateLimiter::availableIn($failures));
+                }
+
                 RateLimiter::hit($failures);
             }
 

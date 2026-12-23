@@ -11,7 +11,7 @@ final class RedirectUri
      */
     public static function isAcceptable(mixed $uri): bool
     {
-        if (!is_string($uri) || strlen($uri) > 2000 || preg_match('/[\x00-\x20\x7f"<>\\\\]/', $uri) || str_contains($uri, '#')) {
+        if (!is_string($uri) || strlen($uri) > 500 || preg_match('/[^\x21-\x7e]|["<>\\\\]/', $uri) || str_contains($uri, '#')) {
             return false;
         }
 
@@ -25,7 +25,8 @@ final class RedirectUri
             $parts = parse_url($uri);
             $host = is_array($parts) ? ($parts['host'] ?? '') : '';
 
-            return $host !== '' && !isset($parts['user']) && ($scheme === 'https' || self::isLoopback($uri));
+            // Plain ASCII, so that the consent page can't show a name that only looks like another one.
+            return preg_match('/^([a-z0-9._-]+|\[[0-9a-f:.]+\])$/iD', $host) && !isset($parts['user']) && ($scheme === 'https' || self::isLoopback($uri));
         }
 
         return !in_array($scheme, self::FORBIDDEN_SCHEMES, true);

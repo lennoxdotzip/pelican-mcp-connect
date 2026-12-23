@@ -31,7 +31,7 @@ export function startWings(port: number) {
         if (url.pathname === '/api/servers' && request.method === 'GET') {
             return Response.json([...servers.keys()].map(details));
         }
-        if (url.pathname === '/api/deauthorize-user') {
+        if (['/api/deauthorize-user', '/api/update'].includes(url.pathname)) {
             return empty();
         }
         const [, uuid, action] = url.pathname.match(/^\/api\/servers\/([0-9a-f-]{36})(?:\/(.*))?$/) ?? [];

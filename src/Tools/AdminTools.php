@@ -2,6 +2,10 @@
 
 namespace Lennoxdotzip\McpConnect\Tools;
 
+use App\Models\DatabaseHost;
+use App\Models\Node;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Lennoxdotzip\McpConnect\Mcp\Param;
 use Lennoxdotzip\McpConnect\Mcp\Tool;
 use Lennoxdotzip\McpConnect\Mcp\ToolContext;
@@ -46,6 +50,20 @@ final class AdminTools
         ],
     ];
 
+    /** Without "include", which can add the passwords of databases. */
+    private const array QUERY = ['per_page', 'page', 'filter', 'sort'];
+
+    /**
+     * Fields that would hand over an account, or make the panel send a stored secret to another machine.
+     *
+     * @var array<string, array{class-string<Model>, list<string>}>
+     */
+    private const array FIXED = [
+        'users' => [User::class, ['email']],
+        'nodes' => [Node::class, ['fqdn', 'scheme', 'daemon_connect']],
+        'database-hosts' => [DatabaseHost::class, ['host', 'port']],
+    ];
+
     /** @return list<Tool> */
     public static function tools(): array
     {
@@ -56,7 +74,7 @@ final class AdminTools
                 <<<'TEXT'
                 Reads from Pelican's application API (admin area). Uses numeric ids, not the ids of list_servers. Paths:
                 /users, /nodes, /servers, /eggs, /database-hosts, /mounts, /roles, each also with /{id}; /nodes/{id}/allocations, /nodes/deployable, /servers/{id}/databases, /eggs/{id}/export, /mounts/{id}/eggs|nodes|servers.
-                Lists take per_page, page, filter[name]=… and include=… in query.
+                Lists take per_page, page, sort and filter[name]=… in query.
                 TEXT,
                 'admin:read',
                 [
@@ -66,8 +84,14 @@ final class AdminTools
                 function (ToolContext $context, array $args): mixed {
                     $path = '/' . trim($args['path'], '/ ');
                     self::check(self::READ, $path);
+                    $query = $args['query'] ?? [];
+                    $unknown = array_diff(array_keys($query), self::QUERY);
 
-                    return $context->application('GET', $path, $args['query'] ?? [], []);
+                    if ($unknown !== []) {
+                        throw new ToolError('Not available in query: ' . implode(', ', $unknown) . '. Use ' . implode(', ', self::QUERY) . '.');
+                    }
+
+                    return $context->application('GET', $path, $query, []);
                 },
             ),
             new Tool(
@@ -76,7 +100,7 @@ final class AdminTools
                 <<<'TEXT'
                 Changes something through Pelican's application API (admin area). Uses numeric ids. Missing or wrong fields are named in the error. Paths:
                 POST /users {email, username}, /nodes, /nodes/{id}/allocations {ip, ports: ["25565-25570"]}, /servers {name, user, egg, environment: {}, limits: {memory, swap, disk, io, cpu}, feature_limits: {databases, allocations, backups}, allocation: {default}}, /servers/{id}/suspend|unsuspend|reinstall|transfer, /servers/{id}/databases, /database-hosts, /mounts, /mounts/{id}/eggs|nodes|servers.
-                PATCH /users/{id}, /nodes/{id}, /servers/{id}/details {name, user, description}, /servers/{id}/build, /servers/{id}/startup, /database-hosts/{id}, /mounts/{id}. Read the current values first, most fields are required.
+                PATCH /users/{id}, /nodes/{id}, /servers/{id}/details {name, user, description}, /servers/{id}/build, /servers/{id}/startup, /database-hosts/{id}, /mounts/{id}. Read the current values first, most fields are required. The email of a user and the address of a node or database host can only be changed in the panel, so send them unchanged.
                 DELETE the same with /{id}; /servers/{id}/force deletes a server even if its node does not answer.
                 TEXT,
                 'admin:write',
@@ -89,16 +113,41 @@ final class AdminTools
                     $path = '/' . trim($args['path'], '/ ');
                     self::check(self::WRITE[$args['method']], $path);
                     $body = $args['body'] ?? [];
-
-                    if ($args['method'] === 'PATCH' && str_starts_with($path, '/users/') && array_key_exists('password', $body)) {
-                        throw new ToolError('Passwords of users cannot be changed through MCP.');
-                    }
+                    self::checkBody($args['method'], $path, $body);
 
                     return $context->application($args['method'], $path, [], $body);
                 },
                 destructive: true,
             ),
         ];
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $body
+     *
+     * @throws ToolError
+     */
+    private static function checkBody(string $method, string $path, array $body): void
+    {
+        if (preg_match('#^/users(/|$)#D', $path) && array_key_exists('password', $body)) {
+            throw new ToolError('Passwords of users cannot be set through MCP. New users get an email to choose one.');
+        }
+
+        if ($method !== 'PATCH' || !preg_match('#^/([a-z-]+)/(\d+)$#D', $path, $match) || !isset(self::FIXED[$match[1]])) {
+            return;
+        }
+
+        [$model, $fields] = self::FIXED[$match[1]];
+        $current = $model::query()->find((int) $match[2]);
+
+        foreach ($fields as $field) {
+            $value = $body[$field] ?? null;
+
+            // Most of these fields are required, so the current value has to be accepted.
+            if (array_key_exists($field, $body) && (!is_scalar($value) || (string) $value !== (string) $current?->getAttribute($field))) {
+                throw new ToolError("\"$field\" can only be changed in the panel. Send the current value, or leave it out.");
+            }
+        }
     }
 
     /** @param  list<string>  $patterns */
