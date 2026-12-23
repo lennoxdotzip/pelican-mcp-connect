@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.8]
+
+### Code Refactoring
+
+* **resource-packs:** let PHP remove the temporary file of an upload, as the Pelican Hub does not accept plugins that delete files
+
 ## [1.0.7]
 
 ### Bug Fixes

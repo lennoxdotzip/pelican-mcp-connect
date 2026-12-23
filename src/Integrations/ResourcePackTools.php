@@ -168,15 +168,14 @@ final class ResourcePackTools
         self::checkPrompt($args);
 
         $service = self::service();
-        $file = tempnam(sys_get_temp_dir(), 'mcp-pack-') ?: throw new ToolError('The panel could not create a temporary file.');
+        // PHP removes the file when the handle is closed, at the latest at the end of this method.
+        $handle = tmpfile() ?: throw new ToolError('The panel could not create a temporary file.');
+        $file = stream_get_meta_data($handle)['uri'] ?? throw new ToolError('The panel could not create a temporary file.');
 
-        try {
-            self::download($server, $path, $file, $service->configuredMaxBytes());
+        self::download($server, $path, $file, $service->configuredMaxBytes());
 
-            $result = self::attempt($server, fn () => $service->store($server, new UploadedFile($file, basename($path), 'application/zip', test: true), $context->user));
-        } finally {
-            @unlink($file);
-        }
+        $result = self::attempt($server, fn () => $service->store($server, new UploadedFile($file, basename($path), 'application/zip', test: true), $context->user));
+        fclose($handle);
 
         $pack = $result['pack'];
 
