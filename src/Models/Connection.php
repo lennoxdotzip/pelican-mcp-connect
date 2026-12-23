@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Models;
+namespace LennoxDotZip\McpConnect\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
-use LaGameTV\McpConnect\Access\Area;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\ServerAccess;
-use LaGameTV\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Access\Area;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\ServerAccess;
+use LennoxDotZip\McpConnect\Access\Settings;
 
 /**
  * An application that is signed in to a user's account, or a personal token (without a client).

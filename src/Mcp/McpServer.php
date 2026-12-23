@@ -1,10 +1,10 @@
 <?php
 
-namespace LaGameTV\McpConnect\Mcp;
+namespace LennoxDotZip\McpConnect\Mcp;
 
 use Illuminate\Http\Request;
-use LaGameTV\McpConnect\Access\ServerAccess;
-use LaGameTV\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Access\ServerAccess;
+use LennoxDotZip\McpConnect\Access\Settings;
 use Throwable;
 
 /**
@@ -201,7 +201,9 @@ final readonly class McpServer
     /** @return array<string, string> */
     private static function serverInfo(): array
     {
-        return ['name' => 'pelican-mcp-connect', 'title' => (string) config('app.name', 'Pelican'), 'version' => '1.0.0'];
+        $plugin = json_decode((string) file_get_contents(dirname(__DIR__, 2) . '/plugin.json'), true);
+
+        return ['name' => 'pelican-mcp-connect', 'title' => (string) config('app.name', 'Pelican'), 'version' => (string) ($plugin['version'] ?? '')];
     }
 
     private function instructions(ToolContext $context): string

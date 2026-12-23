@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Panel;
+namespace LennoxDotZip\McpConnect\Panel;
 
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Client\ConnectionException;

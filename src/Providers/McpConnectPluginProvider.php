@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Providers;
+namespace LennoxDotZip\McpConnect\Providers;
 
 use App\Models\ActivityLog;
 use App\Models\Role;
@@ -8,14 +8,14 @@ use App\Models\User;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\FileLoader;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Console\Commands\PruneCommand;
-use LaGameTV\McpConnect\Filament\Pages\Authorize;
-use LaGameTV\McpConnect\Filament\ProfileTab;
-use LaGameTV\McpConnect\Integrations\ResourcePackTools;
-use LaGameTV\McpConnect\McpTools;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\Support\CurrentConnection;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Console\Commands\PruneCommand;
+use LennoxDotZip\McpConnect\Filament\Pages\Authorize;
+use LennoxDotZip\McpConnect\Filament\ProfileTab;
+use LennoxDotZip\McpConnect\Integrations\ResourcePackTools;
+use LennoxDotZip\McpConnect\McpTools;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Support\CurrentConnection;
 use Livewire\Livewire;
 use Throwable;
 

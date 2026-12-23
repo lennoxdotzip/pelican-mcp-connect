@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Http;
+namespace LennoxDotZip\McpConnect\Http;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\JsonResponse;
@@ -8,16 +8,16 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Mcp\McpServer;
-use LaGameTV\McpConnect\Mcp\RpcError;
-use LaGameTV\McpConnect\Mcp\ToolContext;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\OAuth\RedirectUri;
-use LaGameTV\McpConnect\OAuth\TokenService;
-use LaGameTV\McpConnect\Panel\PanelApi;
-use LaGameTV\McpConnect\Support\CurrentConnection;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Mcp\McpServer;
+use LennoxDotZip\McpConnect\Mcp\RpcError;
+use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\OAuth\RedirectUri;
+use LennoxDotZip\McpConnect\OAuth\TokenService;
+use LennoxDotZip\McpConnect\Panel\PanelApi;
+use LennoxDotZip\McpConnect\Support\CurrentConnection;
 
 final readonly class McpController
 {

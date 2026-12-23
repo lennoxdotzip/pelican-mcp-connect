@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Models;
+namespace LennoxDotZip\McpConnect\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;

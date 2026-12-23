@@ -1,19 +1,19 @@
 <?php
 
-namespace LaGameTV\McpConnect\Mcp;
+namespace LennoxDotZip\McpConnect\Mcp;
 
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\McpTools;
-use LaGameTV\McpConnect\Tools\AdminTools;
-use LaGameTV\McpConnect\Tools\BackupTools;
-use LaGameTV\McpConnect\Tools\ConsoleTools;
-use LaGameTV\McpConnect\Tools\DatabaseTools;
-use LaGameTV\McpConnect\Tools\FileTools;
-use LaGameTV\McpConnect\Tools\NetworkTools;
-use LaGameTV\McpConnect\Tools\ScheduleTools;
-use LaGameTV\McpConnect\Tools\ServerTools;
-use LaGameTV\McpConnect\Tools\SettingsTools;
-use LaGameTV\McpConnect\Tools\UserTools;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\McpTools;
+use LennoxDotZip\McpConnect\Tools\AdminTools;
+use LennoxDotZip\McpConnect\Tools\BackupTools;
+use LennoxDotZip\McpConnect\Tools\ConsoleTools;
+use LennoxDotZip\McpConnect\Tools\DatabaseTools;
+use LennoxDotZip\McpConnect\Tools\FileTools;
+use LennoxDotZip\McpConnect\Tools\NetworkTools;
+use LennoxDotZip\McpConnect\Tools\ScheduleTools;
+use LennoxDotZip\McpConnect\Tools\ServerTools;
+use LennoxDotZip\McpConnect\Tools\SettingsTools;
+use LennoxDotZip\McpConnect\Tools\UserTools;
 
 final class ToolRegistry
 {

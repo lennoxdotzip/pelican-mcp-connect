@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpExample;
+namespace LennoxDotZip\McpExample;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;

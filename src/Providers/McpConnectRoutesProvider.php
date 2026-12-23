@@ -1,12 +1,12 @@
 <?php
 
-namespace LaGameTV\McpConnect\Providers;
+namespace LennoxDotZip\McpConnect\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Route;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Http\McpController;
-use LaGameTV\McpConnect\Http\OAuthController;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Http\McpController;
+use LennoxDotZip\McpConnect\Http\OAuthController;
 
 final class McpConnectRoutesProvider extends RouteServiceProvider
 {

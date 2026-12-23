@@ -1,14 +1,14 @@
 <?php
 
-namespace LaGameTV\McpConnect\Console\Commands;
+namespace LennoxDotZip\McpConnect\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Models\Client;
-use LaGameTV\McpConnect\Models\Code;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\Models\Token;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Models\Client;
+use LennoxDotZip\McpConnect\Models\Code;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Models\Token;
 
 final class PruneCommand extends Command
 {

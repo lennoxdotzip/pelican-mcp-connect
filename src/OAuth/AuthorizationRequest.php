@@ -1,10 +1,10 @@
 <?php
 
-namespace LaGameTV\McpConnect\OAuth;
+namespace LennoxDotZip\McpConnect\OAuth;
 
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Models\Client;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Models\Client;
 
 /**
  * A checked request of an application to be signed in.

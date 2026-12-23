@@ -1,9 +1,9 @@
 <?php
 
-namespace LaGameTV\McpConnect\OAuth;
+namespace LennoxDotZip\McpConnect\OAuth;
 
 use Illuminate\Support\Str;
-use LaGameTV\McpConnect\Models\Client;
+use LennoxDotZip\McpConnect\Models\Client;
 
 final readonly class ClientRegistry
 {

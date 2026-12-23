@@ -1,7 +1,10 @@
 #!/usr/bin/env bun
 /**
  * Builds dist/mcp-connect-<version>.zip, the file that Pelican imports: one folder named like the
- * plugin, without anything that is only needed for development. The same files give the same zip.
+ * plugin, without anything that is only needed for development.
+ *
+ * The files carry the time of the build. PHP's opcache only notices an update by a changed file time,
+ * so a fixed one would leave the panel running the old code.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,9 +27,10 @@ for (const directory of ['config', 'database', 'lang', 'resources', 'src']) {
     files.push(...found);
 }
 
+const mtime = new Date();
 const entries: Zippable = {};
 for (const file of files.sort()) {
-    entries[`${plugin.id}/${file}`] = [readFileSync(join(ROOT, file)), { level: 9, mtime: new Date(1980, 1, 1), os: 3, attrs: (0o100644 << 16) >>> 0 }];
+    entries[`${plugin.id}/${file}`] = [readFileSync(join(ROOT, file)), { level: 9, mtime, os: 3, attrs: (0o100644 << 16) >>> 0 }];
 }
 
 const zip = zipSync(entries);

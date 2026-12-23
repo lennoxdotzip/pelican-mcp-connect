@@ -7,7 +7,7 @@
     "category": "plugin",
     "url": null,
     "update_url": null,
-    "namespace": "LaGameTV\\McpExample",
+    "namespace": "LennoxDotZip\\McpExample",
     "class": "McpExamplePlugin",
     "panels": null,
     "panel_version": null,

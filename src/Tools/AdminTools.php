@@ -1,11 +1,11 @@
 <?php
 
-namespace LaGameTV\McpConnect\Tools;
+namespace LennoxDotZip\McpConnect\Tools;
 
-use LaGameTV\McpConnect\Mcp\Param;
-use LaGameTV\McpConnect\Mcp\Tool;
-use LaGameTV\McpConnect\Mcp\ToolContext;
-use LaGameTV\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Mcp\Param;
+use LennoxDotZip\McpConnect\Mcp\Tool;
+use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
 
 /**
  * The application API behind two tools instead of eighty, limited to a list of addresses.

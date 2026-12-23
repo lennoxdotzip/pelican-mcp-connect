@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Access;
+namespace LennoxDotZip\McpConnect\Access;
 
 use App\Models\User;
 

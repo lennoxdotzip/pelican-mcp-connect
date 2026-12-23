@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Integrations;
+namespace LennoxDotZip\McpConnect\Integrations;
 
 use App\Enums\SubuserPermission;
 use App\Facades\Activity;
@@ -15,12 +15,12 @@ use FreshDoktor\MinecraftResourcePack\Services\ServerPropertiesService;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Route;
-use LaGameTV\McpConnect\Mcp\Param;
-use LaGameTV\McpConnect\Mcp\Tool;
-use LaGameTV\McpConnect\Mcp\ToolContext;
-use LaGameTV\McpConnect\Mcp\ToolError;
-use LaGameTV\McpConnect\Panel\Daemon;
-use LaGameTV\McpConnect\Tools\FileTools;
+use LennoxDotZip\McpConnect\Mcp\Param;
+use LennoxDotZip\McpConnect\Mcp\Tool;
+use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Panel\Daemon;
+use LennoxDotZip\McpConnect\Tools\FileTools;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 

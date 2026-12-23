@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect;
+namespace LennoxDotZip\McpConnect;
 
 use App\Contracts\Plugins\HasPluginSettings;
 use App\Traits\EnvironmentWriterTrait;
@@ -11,9 +11,9 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Panel;
 use Illuminate\Support\Facades\Route;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Filament\Pages\Authorize;
-use LaGameTV\McpConnect\Filament\Pages\Connections;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Filament\Pages\Authorize;
+use LennoxDotZip\McpConnect\Filament\Pages\Connections;
 
 final class McpConnectPlugin implements HasPluginSettings, Plugin
 {

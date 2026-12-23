@@ -1,8 +1,8 @@
 <?php
 
-namespace LaGameTV\McpConnect\Tools;
+namespace LennoxDotZip\McpConnect\Tools;
 
-use LaGameTV\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
 
 final class Path
 {

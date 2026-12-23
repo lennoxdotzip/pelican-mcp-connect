@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2]
+
+**Updating from 1.0.1 or older:** disable the plugin, import the new version, restart the panel, then enable it.
+Otherwise PHP mixes the old and the new code and the panel marks the plugin as crashed. If that happened, restart
+the panel and enable the plugin. Connections and settings are kept either way.
+
+### Bug Fixes
+
+* **protocol:** agents are told the real version of the plugin
+* **release:** the files in the zip have a real date, so the panel notices the new code after an update
+
+### Miscellaneous Chores
+
+* rename the PHP namespace from `LaGameTV\McpConnect` to `LennoxDotZip\McpConnect`. Plugins that offer their own tools have to use the new name.
+
 ## [1.0.1]
 
 ### Bug Fixes

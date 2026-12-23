@@ -1,17 +1,17 @@
 <?php
 
-namespace LaGameTV\McpConnect\Http;
+namespace LennoxDotZip\McpConnect\Http;
 
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\OAuth\AuthorizationRequest;
-use LaGameTV\McpConnect\OAuth\ClientRegistry;
-use LaGameTV\McpConnect\OAuth\OAuthException;
-use LaGameTV\McpConnect\OAuth\TokenService;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\OAuth\AuthorizationRequest;
+use LennoxDotZip\McpConnect\OAuth\ClientRegistry;
+use LennoxDotZip\McpConnect\OAuth\OAuthException;
+use LennoxDotZip\McpConnect\OAuth\TokenService;
 
 /**
  * The parts of the sign-in that applications talk to. The user only sees the Authorize page.

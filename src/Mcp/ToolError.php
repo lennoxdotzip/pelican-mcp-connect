@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Mcp;
+namespace LennoxDotZip\McpConnect\Mcp;
 
 use Exception;
 

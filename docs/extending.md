@@ -6,11 +6,11 @@ stays optional: without it, nothing happens.
 Register them in a service provider of your plugin:
 
 ```php
-use LaGameTV\McpConnect\Mcp\Param;
-use LaGameTV\McpConnect\Mcp\Tool;
-use LaGameTV\McpConnect\Mcp\ToolContext;
-use LaGameTV\McpConnect\Mcp\ToolError;
-use LaGameTV\McpConnect\McpTools;
+use LennoxDotZip\McpConnect\Mcp\Param;
+use LennoxDotZip\McpConnect\Mcp\Tool;
+use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\McpTools;
 
 public function boot(): void
 {

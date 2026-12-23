@@ -1,16 +1,16 @@
 <?php
 
-namespace LaGameTV\McpConnect\OAuth;
+namespace LennoxDotZip\McpConnect\OAuth;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Models\Client;
-use LaGameTV\McpConnect\Models\Code;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\Models\Token;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Models\Client;
+use LennoxDotZip\McpConnect\Models\Code;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Models\Token;
 
 final class TokenService
 {

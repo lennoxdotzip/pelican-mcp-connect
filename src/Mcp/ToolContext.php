@@ -1,14 +1,14 @@
 <?php
 
-namespace LaGameTV\McpConnect\Mcp;
+namespace LennoxDotZip\McpConnect\Mcp;
 
 use App\Models\Server;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\Panel\PanelApi;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Panel\PanelApi;
 
 /**
  * What a tool works with: the user, the connection's limits and the panel's API.

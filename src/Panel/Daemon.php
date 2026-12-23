@@ -1,12 +1,12 @@
 <?php
 
-namespace LaGameTV\McpConnect\Panel;
+namespace LennoxDotZip\McpConnect\Panel;
 
 use App\Models\Server;
 use Closure;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
-use LaGameTV\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
 use Throwable;
 
 /**

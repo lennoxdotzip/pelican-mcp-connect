@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Panel;
+namespace LennoxDotZip\McpConnect\Panel;
 
 use App\Facades\LogTarget;
 use App\Models\User;
@@ -11,7 +11,7 @@ use Illuminate\Http\Response as TextResponse;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Facade;
-use LaGameTV\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

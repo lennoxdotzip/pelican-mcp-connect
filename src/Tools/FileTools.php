@@ -1,14 +1,14 @@
 <?php
 
-namespace LaGameTV\McpConnect\Tools;
+namespace LennoxDotZip\McpConnect\Tools;
 
 use App\Enums\SubuserPermission;
 use App\Repositories\Daemon\DaemonFileRepository;
-use LaGameTV\McpConnect\Mcp\Param;
-use LaGameTV\McpConnect\Mcp\Tool;
-use LaGameTV\McpConnect\Mcp\ToolContext;
-use LaGameTV\McpConnect\Mcp\ToolError;
-use LaGameTV\McpConnect\Panel\Daemon;
+use LennoxDotZip\McpConnect\Mcp\Param;
+use LennoxDotZip\McpConnect\Mcp\Tool;
+use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use LennoxDotZip\McpConnect\Mcp\ToolError;
+use LennoxDotZip\McpConnect\Panel\Daemon;
 
 final class FileTools
 {

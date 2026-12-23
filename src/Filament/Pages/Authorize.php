@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Filament\Pages;
+namespace LennoxDotZip\McpConnect\Filament\Pages;
 
 use App\Enums\TablerIcon;
 use App\Models\User;
@@ -16,17 +16,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\Settings;
-use LaGameTV\McpConnect\Filament\AccessForm;
-use LaGameTV\McpConnect\Filament\ProfileTab;
-use LaGameTV\McpConnect\Models\Connection;
-use LaGameTV\McpConnect\OAuth\AuthorizationRequest;
-use LaGameTV\McpConnect\OAuth\ClientRegistry;
-use LaGameTV\McpConnect\OAuth\OAuthException;
-use LaGameTV\McpConnect\OAuth\RedirectUri;
-use LaGameTV\McpConnect\OAuth\TokenService;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\Settings;
+use LennoxDotZip\McpConnect\Filament\AccessForm;
+use LennoxDotZip\McpConnect\Filament\ProfileTab;
+use LennoxDotZip\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\OAuth\AuthorizationRequest;
+use LennoxDotZip\McpConnect\OAuth\ClientRegistry;
+use LennoxDotZip\McpConnect\OAuth\OAuthException;
+use LennoxDotZip\McpConnect\OAuth\RedirectUri;
+use LennoxDotZip\McpConnect\OAuth\TokenService;
 use Livewire\Attributes\Locked;
 
 /**

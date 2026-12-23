@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Filament;
+namespace LennoxDotZip\McpConnect\Filament;
 
 use App\Enums\TablerIcon;
 use App\Models\Server;
@@ -13,11 +13,11 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
-use LaGameTV\McpConnect\Access\Area;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\ServerAccess;
-use LaGameTV\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Access\Area;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Access\Scopes;
+use LennoxDotZip\McpConnect\Access\ServerAccess;
+use LennoxDotZip\McpConnect\Models\Connection;
 
 /**
  * "What may it do, and on which servers?" The same questions on the consent page, for a new

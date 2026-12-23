@@ -1,6 +1,6 @@
 <?php
 
-namespace LaGameTV\McpConnect\Filament\Pages;
+namespace LennoxDotZip\McpConnect\Filament\Pages;
 
 use App\Enums\TablerIcon;
 use App\Models\User;
@@ -13,10 +13,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
-use LaGameTV\McpConnect\Access\Gatekeeper;
-use LaGameTV\McpConnect\Filament\AccessForm;
-use LaGameTV\McpConnect\Filament\ProfileTab;
-use LaGameTV\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Access\Gatekeeper;
+use LennoxDotZip\McpConnect\Filament\AccessForm;
+use LennoxDotZip\McpConnect\Filament\ProfileTab;
+use LennoxDotZip\McpConnect\Models\Connection;
 
 /**
  * All connections of all users, for admins who look after them.

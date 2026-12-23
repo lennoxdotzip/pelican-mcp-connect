@@ -1,10 +1,10 @@
 <?php
 
-namespace LaGameTV\McpConnect;
+namespace LennoxDotZip\McpConnect;
 
 use Closure;
-use LaGameTV\McpConnect\Access\Area;
-use LaGameTV\McpConnect\Mcp\Tool;
+use LennoxDotZip\McpConnect\Access\Area;
+use LennoxDotZip\McpConnect\Mcp\Tool;
 use Throwable;
 
 /**

@@ -1,9 +1,9 @@
 <?php
 
-namespace LaGameTV\McpConnect\Support;
+namespace LennoxDotZip\McpConnect\Support;
 
 use App\Models\ActivityLog;
-use LaGameTV\McpConnect\Models\Connection;
+use LennoxDotZip\McpConnect\Models\Connection;
 
 /**
  * Remembers through which connection the current request came, so that the activity log can tell
