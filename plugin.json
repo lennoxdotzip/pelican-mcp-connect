@@ -5,7 +5,7 @@
     "version": "1.0.1",
     "description": "Connect Claude and other AI agents to your whole Pelican account: sign in through the browser, choose what they may access.",
     "category": "plugin",
-    "url": "https://github.com/lennoxdotzip/pelican-mcp",
+    "url": "https://github.com/lennoxdotzip/pelican-mcp-connect",
     "update_url": null,
     "namespace": "LaGameTV\\McpConnect",
     "class": "McpConnectPlugin",
