@@ -13,9 +13,14 @@ permissions:
 
 jobs:
   test:
-    name: End-to-end tests
+    name: End-to-end tests (${{ matrix.database }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [ sqlite, pgsql, mariadb ]
 
     steps:
       - name: Checkout code
@@ -34,6 +39,8 @@ jobs:
 
       - name: Start a panel with the plugin
         run: bun run panel up
+        env:
+          PANEL_DB: ${{ matrix.database }}
 
       - name: Run tests
         run: bun run test

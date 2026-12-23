@@ -46,5 +46,5 @@ return [
         'own' => ['label' => 'My servers', 'description' => 'Servers you own or were invited to, not those you only see as an admin.'],
         'selected' => ['label' => 'Selected servers', 'description' => 'Only the ones you pick.'],
     ],
-    'admin_needs_all' => 'The admin area is only available together with "All servers".',
+    'admin_needs_all' => 'The admin area covers the whole panel, so it always includes all servers.',
 ];

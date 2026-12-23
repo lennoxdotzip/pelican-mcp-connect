@@ -6,7 +6,6 @@ use App\Models\Server;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use LaGameTV\McpConnect\Access\Scopes;
-use LaGameTV\McpConnect\Access\ServerAccess;
 use LaGameTV\McpConnect\Access\Settings;
 use LaGameTV\McpConnect\Models\Connection;
 use LaGameTV\McpConnect\Panel\PanelApi;
@@ -49,11 +48,7 @@ final readonly class ToolContext
      */
     public function servers(): Builder
     {
-        return match ($this->connection->server_access) {
-            ServerAccess::All => $this->user->accessibleServers(),
-            ServerAccess::Own => $this->user->directAccessibleServers(),
-            ServerAccess::Selected => $this->user->accessibleServers()->whereIn('servers.id', $this->connection->server_ids),
-        };
+        return $this->connection->server_access->servers($this->user, $this->connection->server_ids);
     }
 
     /** @throws ToolError */

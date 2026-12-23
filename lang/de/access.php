@@ -46,5 +46,5 @@ return [
         'own' => ['label' => 'Meine Server', 'description' => 'Server, die Ihnen gehören oder zu denen Sie eingeladen wurden, nicht die, die Sie nur als Admin sehen.'],
         'selected' => ['label' => 'Ausgewählte Server', 'description' => 'Nur die Server, die Sie auswählen.'],
     ],
-    'admin_needs_all' => 'Der Adminbereich ist nur zusammen mit „Alle Server“ verfügbar.',
+    'admin_needs_all' => 'Der Adminbereich umfasst das ganze Panel, deshalb gilt der Zugriff immer für alle Server.',
 ];

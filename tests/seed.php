@@ -18,6 +18,7 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
 
@@ -26,11 +27,12 @@ $app = require '/var/www/html/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 
 // Start over, so that the tests can run again on the same panel.
+Schema::disableForeignKeyConstraints();
 foreach (['mcp_connect_clients', 'mcp_connect_connections', 'activity_logs', 'subusers', 'schedules', 'backups', 'allocations', 'servers', 'egg_variables', 'eggs', 'nodes', 'users'] as $table) {
-    DB::statement('PRAGMA foreign_keys = OFF');
-    DB::table($table)->delete();
+    // PostgreSQL has no switch for foreign keys, but truncates with everything that refers to it.
+    DB::getDriverName() === 'pgsql' ? DB::table($table)->truncate() : DB::table($table)->delete();
 }
-DB::statement('PRAGMA foreign_keys = ON');
+Schema::enableForeignKeyConstraints();
 Role::query()->where('name', 'MCP')->delete();
 Cache::flush();
 

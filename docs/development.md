@@ -16,6 +16,9 @@ The tests talk to a real panel over HTTP, as a browser and as an MCP client. Onl
 simulated, by `tests/wings.ts` on port 8098. Every run empties the panel's database and fills it again. The
 users are `root`, `member` and `outsider`, with the password `password-for-tests`.
 
+Set `PANEL_DB` to `pgsql` or `mariadb` before `bun run panel up` to test with another database than SQLite. CI
+runs all three, because each one refuses different queries.
+
 Pint and PHPStan run from a panel checkout, with this repository at `plugins/mcp-connect`:
 
 ```bash

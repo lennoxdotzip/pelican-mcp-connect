@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1]
+
+### Bug Fixes
+
+* **postgresql:** the list of servers to pick from failed with an error 500, and so did the tool `list_servers`
+
+### Features
+
+* **access:** choosing the admin area selects all servers and explains why, instead of offering a choice that has no effect
+
 ## [1.0.0]
 
 ### Features

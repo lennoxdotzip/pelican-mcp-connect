@@ -8,7 +8,7 @@ import { strToU8, zipSync } from 'fflate';
 import { approve, authorizeUrl, Browser, ENDPOINT, Mcp, PANEL, pkce, post, REDIRECT, register, signIn } from './client';
 import { startWings } from './wings';
 
-const WINGS_PORT = 8098;
+const WINGS_PORT = Number(process.env.WINGS_PORT ?? 8098);
 const CONTAINER = process.env.PANEL_NAME ?? 'mcp-connect-test';
 
 const wings = startWings(WINGS_PORT);
@@ -355,7 +355,7 @@ describe('tools', () => {
         expect(await mcp.call('delete_resource_pack', { server })).toMatchObject({ isError: false });
         expect((await mcp.call('get_resource_pack', { server })).json()).toMatchObject({ pack: null, server_properties: { status: 'no resource pack entered' } });
         expect((await fetch(second.pack.download_url)).status).toBe(404);
-        expect(php("echo App\\Models\\ActivityLog::query()->where('event', 'like', 'server:resource-pack.%')->get()->map(fn ($a) => substr($a->event, 21) . '/' . $a->properties['mcp'])->unique()->implode(' ');"))
+        expect(php("echo App\\Models\\ActivityLog::query()->where('event', 'like', 'server:resource-pack.%')->orderBy('id')->get()->map(fn ($a) => substr($a->event, 21) . '/' . $a->properties['mcp'])->unique()->implode(' ');"))
             .toBe('upload/Test client apply/Test client replace/Test client unapply/Test client delete/Test client');
     }, 30_000);
 
@@ -436,6 +436,20 @@ describe('limits', () => {
         expect(effects.redirect).toBeUndefined();
     });
 
+    test('servers can be picked from a list, except together with the admin area', async () => {
+        const open = async (browser: Browser, updates: Record<string, unknown>) => (await (await browser.open(authorizeUrl(await register(), pkce().challenge))).call('mcp-connect-authorize', '$refresh', updates)).html;
+        // The list is loaded when it is opened.
+        const page = await member.open(authorizeUrl(await register(), pkce().challenge));
+        const list = await page.call('mcp-connect-authorize', 'callSchemaComponentMethod', { 'data.server_access': 'selected' }, ['form.server_ids', 'getOptionsForJs']);
+        expect(list.effects.returns[0].map((option: { label: string }) => option.label)).toEqual(['Lobby', 'Shared', 'Survival']);
+        const isDisabled = (html: string, value: string) => /\sdisabled/.test([...html.matchAll(/<input[^>]*type="radio"[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes(`value="${value}"`) && tag.includes('server_access'))!);
+        const hint = 'always includes all servers';
+        const manage = await open(root, { 'data.preset': 'manage', 'data.server_access': 'selected' });
+        expect([isDisabled(manage, 'own'), isDisabled(manage, 'selected'), manage.includes(hint)]).toEqual([false, false, false]);
+        const all = await open(root, { 'data.server_access': 'selected', 'data.preset': 'all' });
+        expect([isDisabled(all, 'all'), isDisabled(all, 'own'), isDisabled(all, 'selected'), all.includes(hint)]).toEqual([false, true, true, true]);
+    });
+
     test('admin tools need the role', async () => {
         const session = await signIn(member, { 'data.preset': 'all', 'data.levels.admin': 'write' });
         expect(session.scope).not.toContain('admin');
@@ -463,9 +477,13 @@ describe('limits', () => {
         expect(created.json().username).toBe('made');
         expect((await mcp.call('admin_write', { method: 'POST', path: '/users', body: {} })).text).toContain('email');
         expect((await mcp.call('list_servers')).json().servers).toHaveLength(4);
-        const own = await signIn(root, { 'data.preset': 'all', 'data.server_access': 'own' });
+        const own = await signIn(root, { 'data.preset': 'manage', 'data.server_access': 'own' });
         expect((await own.mcp.call('list_servers')).json().servers.map((server: any) => server.name)).toEqual(['Foreign', 'Shared']);
         expect(await own.mcp.tools()).not.toContain('admin_read');
+        // Together with the admin area it is always all servers.
+        const both = await signIn(root, { 'data.server_access': 'own', 'data.preset': 'all' });
+        expect((await both.mcp.call('list_servers')).json().servers).toHaveLength(4);
+        expect(await both.mcp.tools()).toContain('admin_read');
     });
 });
 

@@ -39,7 +39,7 @@ export class Page {
     constructor(private readonly browser: Browser, readonly response: Response, readonly html: string) {}
 
     /** Calls a method of the component whose snapshot contains the marker. */
-    async call(marker: string, method: string, updates: Json = {}): Promise<{ effects: Json; html: string }> {
+    async call(marker: string, method: string, updates: Json = {}, params: unknown[] = []): Promise<{ effects: Json; html: string }> {
         const snapshot = [...this.html.matchAll(/wire:snapshot="([^"]+)"/g)].map(([, value]) => value!).find((value) => value.includes(marker));
         const uri = this.html.match(/data-update-uri="([^"]+)"/)?.[1];
         const token = this.html.match(/name="csrf-token" content="([^"]+)"/)?.[1] ?? this.html.match(/data-csrf="([^"]+)"/)?.[1];
@@ -51,7 +51,7 @@ export class Page {
             headers: { 'Content-Type': 'application/json', 'X-Livewire': '1', 'X-CSRF-TOKEN': token, Accept: 'application/json', Origin: PANEL, Referer: `${PANEL}/` },
             body: JSON.stringify({
                 _token: token,
-                components: [{ snapshot: decode(snapshot), updates, calls: [{ path: '', method, params: [], metadata: {} }] }],
+                components: [{ snapshot: decode(snapshot), updates, calls: [{ path: '', method, params, metadata: {} }] }],
             }),
         });
         const text = await response.text();

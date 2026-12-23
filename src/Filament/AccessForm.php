@@ -38,6 +38,10 @@ final class AccessForm
             ->mapWithKeys(fn (ServerAccess $case) => [$case->value => trans(self::LANG . "servers.$case->value.$key")])
             ->all();
 
+        // The admin tools reach every server of the panel, so they cannot be combined with a choice of servers.
+        $hasAdmin = fn (Get $get): bool => $grantable->has(Area::Admin->read())
+            && ($get('preset') === 'all' || ($get('preset') === 'custom' && in_array($get('levels.admin'), ['read', 'write'], true)));
+
         return [
             Radio::make('preset')
                 ->label(trans(self::LANG . 'preset'))
@@ -46,7 +50,15 @@ final class AccessForm
                 ->required()
                 ->live()
                 // Fine-tuning starts from what was chosen before.
-                ->afterStateUpdated(fn (Set $set, ?string $state) => $state === 'custom' || $state === null ? null : $set('levels', self::preset($state, $grantable)->levels())),
+                ->afterStateUpdated(function (Get $get, Set $set, ?string $state) use ($grantable, $hasAdmin) {
+                    if ($state !== 'custom' && $state !== null) {
+                        $set('levels', self::preset($state, $grantable)->levels());
+                    }
+
+                    if ($hasAdmin($get)) {
+                        $set('server_access', ServerAccess::All->value);
+                    }
+                }),
             Group::make(array_values(array_map(fn (Area $area) => ToggleButtons::make($area->value)
                 ->label($area->label())
                 ->helperText($area->description())
@@ -54,7 +66,9 @@ final class AccessForm
                 ->icons(['none' => TablerIcon::Ban, 'read' => TablerIcon::Eye, 'write' => TablerIcon::Pencil])
                 ->colors(['none' => 'gray', 'read' => 'info', 'write' => 'warning'])
                 ->grouped()
-                ->required(), $areas)))
+                ->required()
+                ->live(condition: $area === Area::Admin)
+                ->afterStateUpdated(fn (Set $set, ?string $state) => $area === Area::Admin && in_array($state, ['read', 'write'], true) ? $set('../server_access', ServerAccess::All->value) : null), $areas)))
                 ->columns(['default' => 1, 'md' => 2])
                 ->statePath('levels')
                 ->visible(fn (Get $get) => $get('preset') === 'custom'),
@@ -62,20 +76,19 @@ final class AccessForm
                 ->label(trans(self::LANG . 'servers.label'))
                 ->options($texts('label'))
                 ->descriptions($texts('description'))
+                ->disableOptionWhen(fn (Get $get, string $value) => $value !== ServerAccess::All->value && $hasAdmin($get))
                 ->required()
                 ->live(),
+            Callout::make(trans(self::LANG . 'admin_needs_all'))
+                ->warning()
+                ->visible($hasAdmin),
             Select::make('server_ids')
                 ->label(trans(self::LANG . 'servers.pick'))
                 ->multiple()
                 ->searchable()
-                ->options(fn () => $user->accessibleServers()->orderBy('servers.name')->pluck('servers.name', 'servers.id')->all())
+                ->options(fn () => ServerAccess::All->servers($user)->orderBy('name')->pluck('name', 'id')->all())
                 ->required()
                 ->visible(fn (Get $get) => $get('server_access') === ServerAccess::Selected->value),
-            Callout::make(trans(self::LANG . 'admin_needs_all'))
-                ->warning()
-                ->visible(fn (Get $get) => $grantable->has(Area::Admin->read())
-                    && $get('server_access') !== ServerAccess::All->value
-                    && ($get('preset') === 'all' || ($get('preset') === 'custom' && $get('levels.admin') !== 'none'))),
         ];
     }
 
@@ -85,6 +98,11 @@ final class AccessForm
      */
     public static function state(User $user, Scopes $scopes, ServerAccess $access = ServerAccess::All, array $serverIds = []): array
     {
+        // Older connections may combine the admin area with a choice of servers, which the form no longer offers.
+        if ($scopes->intersect(Gatekeeper::grantable($user))->has(Area::Admin->read())) {
+            [$access, $serverIds] = [ServerAccess::All, []];
+        }
+
         return [
             'preset' => self::presetOf($scopes, Gatekeeper::grantable($user)),
             'levels' => $scopes->levels(),
@@ -113,13 +131,7 @@ final class AccessForm
         return [
             'scopes' => $scopes->scopes,
             'server_access' => $access,
-            'server_ids' => $access !== ServerAccess::Selected ? [] : $user->accessibleServers()
-                ->whereIn('servers.id', $ids)
-                ->pluck('servers.id')
-                ->map(fn (mixed $id) => (int) $id)
-                ->unique()
-                ->values()
-                ->all(),
+            'server_ids' => $access !== ServerAccess::Selected ? [] : ServerAccess::Selected->servers($user, array_values(array_map(intval(...), $ids)))->pluck('id')->all(),
         ];
     }
 
