@@ -38,6 +38,8 @@ final class ProfileTab
 {
     private const string CONNECTIONS = 'mcp_connections';
 
+    private const string SHOW_TOKEN = 'exclude_mcp_show_token';
+
     private const string LANG = 'mcp-connect::profile.';
 
     /** Throws if the panel does not offer custom profile tabs any more; the provider logs that. */
@@ -97,6 +99,7 @@ final class ProfileTab
             ->inlineLabel(false)
             ->collapsible()
             ->headerActions([self::createTokenAction($user)])
+            ->registerActions([self::showTokenAction()])
             ->schema([
                 Repeater::make(self::CONNECTIONS)
                     ->hiddenLabel()
@@ -149,7 +152,7 @@ final class ProfileTab
                     ->required(),
                 ...AccessForm::schema($user),
             ])
-            ->action(function (array $data, EditProfile $livewire, TokenService $tokens) use ($user) {
+            ->action(function (array $data, Section $component, EditProfile $livewire, TokenService $tokens) use ($user) {
                 abort_unless(Gatekeeper::canCreateTokens($user), 403);
 
                 $token = DB::transaction(function () use ($data, $user, $tokens) {
@@ -167,13 +170,39 @@ final class ProfileTab
 
                 self::refresh($livewire, $user);
 
-                Notification::make()
-                    ->title(trans(self::LANG . 'token.created'))
-                    ->body(new HtmlString(e(trans(self::LANG . 'token.created_help')) . '<br><code style="word-break: break-all; user-select: all">' . e($token) . '</code>'))
-                    ->persistent()
-                    ->success()
-                    ->send();
+                $livewire->replaceMountedAction(self::SHOW_TOKEN, ['token' => $token], ['schemaComponent' => $component->getKey()]);
             });
+    }
+
+    /**
+     * The token exists in readable form only once, so this dialog closes by its button and nothing else.
+     */
+    private static function showTokenAction(): Action
+    {
+        return Action::make(self::SHOW_TOKEN)
+            ->modalIcon(TablerIcon::Key)
+            ->modalHeading(trans(self::LANG . 'token.created'))
+            ->modalDescription(trans(self::LANG . 'token.created_help'))
+            ->modalWidth(Width::ExtraLarge)
+            ->closeModalByClickingAway(false)
+            ->closeModalByEscaping(false)
+            ->modalCloseButton(false)
+            ->modalAutofocus(false)
+            ->modalCancelAction(false)
+            ->modalSubmitActionLabel(trans(self::LANG . 'token.done'))
+            ->fillForm(fn (array $arguments) => ['token' => $arguments['token'] ?? null])
+            ->schema([
+                TextInput::make('token')
+                    ->label(trans(self::LANG . 'token.badge'))
+                    ->password()
+                    ->revealable()
+                    ->copyable()
+                    ->readOnly()
+                    // Not a password of this website, so browsers should not offer to save it.
+                    ->autocomplete('off')
+                    ->extraInputAttributes(['data-1p-ignore' => true, 'data-lpignore' => 'true', 'data-bwignore' => true]),
+            ])
+            ->action(fn () => null);
     }
 
     private static function editAction(User $user): Action

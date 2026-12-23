@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4]
+
+### Features
+
+* **profile:** a new token is shown in a dialog, hidden until you reveal it and with a button to copy it, instead of in a notification. The dialog only closes by its button.
+
 ## [1.0.3]
 
 **Updating from 1.0.2 or older:** disable the plugin, import the new version, restart the panel, then enable it.

@@ -35,6 +35,7 @@ return [
         'expires' => 'Gültig für',
         'expires_options' => ['30' => '30 Tage', '90' => '90 Tage', '365' => 'Ein Jahr', 'never' => 'Bis ich ihn lösche'],
         'created' => 'Token erstellt',
-        'created_help' => 'Kopieren Sie ihn jetzt. Er wird nicht noch einmal angezeigt.',
+        'created_help' => 'Kopieren Sie ihn jetzt. Nach dem Schließen dieses Fensters wird er nicht noch einmal angezeigt.',
+        'done' => 'Ich habe ihn kopiert',
     ],
 ];

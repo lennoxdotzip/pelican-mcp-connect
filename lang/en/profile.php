@@ -35,6 +35,7 @@ return [
         'expires' => 'Valid for',
         'expires_options' => ['30' => '30 days', '90' => '90 days', '365' => 'One year', 'never' => 'Until I delete it'],
         'created' => 'Token created',
-        'created_help' => 'Copy it now. It is not shown again.',
+        'created_help' => 'Copy it now. It is not shown again after you close this window.',
+        'done' => 'I have copied it',
     ],
 ];
