@@ -8,7 +8,11 @@ then works with all your servers, with your rights and never more than that.
 
 | Sign in | Your profile |
 |---|---|
-| ![Page to allow an agent](docs/screenshots/authorize.png) | ![MCP tab in the profile](docs/screenshots/profile.png) |
+| ![Page to allow an agent](https://raw.githubusercontent.com/lennoxdotzip/pelican-mcp-connect/main/docs/screenshots/authorize.png) | ![MCP tab in the profile](https://raw.githubusercontent.com/lennoxdotzip/pelican-mcp-connect/main/docs/screenshots/profile.png) |
+
+| Choose for each area | See what an agent did |
+|---|---|
+| ![Access for each area](https://raw.githubusercontent.com/lennoxdotzip/pelican-mcp-connect/main/docs/screenshots/custom.png) | ![Activity log with a robot next to what an agent did](https://raw.githubusercontent.com/lennoxdotzip/pelican-mcp-connect/main/docs/screenshots/activity.png) |
 
 ## Features
 
