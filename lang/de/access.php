@@ -43,6 +43,7 @@ return [
         'pick' => 'Server',
         'count' => '{0} Kein Server|{1} :count Server|[2,*] :count Server',
         'all' => ['label' => 'Alle Server', 'description' => 'Jeder Server, auf den Sie Zugriff haben, auch zukünftige.'],
+        'all_mine' => ['label' => 'Alle meine Server', 'description' => 'Server, die Ihnen gehören oder zu denen Sie eingeladen wurden, auch zukünftige.'],
         'own' => ['label' => 'Meine Server', 'description' => 'Server, die Ihnen gehören oder zu denen Sie eingeladen wurden, nicht die, die Sie nur als Admin sehen.'],
         'selected' => ['label' => 'Ausgewählte Server', 'description' => 'Nur die Server, die Sie auswählen.'],
     ],

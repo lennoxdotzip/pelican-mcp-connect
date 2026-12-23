@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.7]
+
+### Bug Fixes
+
+* **profile:** users who only see their own servers and those shared with them now read "All my servers" instead of "All servers", which sounded like the whole panel. What a connection can access stays the same.
+
+### Miscellaneous Chores
+
+* link to the plugin on the Pelican Hub, and get updates from there
+
 ## [1.0.6]
 
 Security fixes from two code reviews. Updating is recommended, above all if agents have the admin area.

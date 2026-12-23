@@ -35,7 +35,7 @@ final class AccessForm
 
         $access = [ServerAccess::All, ...($user->can('viewAny', Server::class) ? [ServerAccess::Own] : []), ServerAccess::Selected];
         $texts = fn (string $key): array => collect($access)
-            ->mapWithKeys(fn (ServerAccess $case) => [$case->value => trans(self::LANG . "servers.$case->value.$key")])
+            ->mapWithKeys(fn (ServerAccess $case) => [$case->value => trans(self::LANG . 'servers.' . self::textOf($case, $user) . ".$key")])
             ->all();
 
         // The admin tools reach every server of the panel, so they cannot be combined with a choice of servers.
@@ -155,7 +155,14 @@ final class AccessForm
     {
         return $connection->server_access === ServerAccess::Selected
             ? trans_choice(self::LANG . 'servers.count', count($connection->server_ids))
-            : trans(self::LANG . "servers.{$connection->server_access->value}.label");
+            // Admins see the connections of others as well, where "my" would be wrong.
+            : trans(self::LANG . 'servers.' . ($connection->user->is(auth()->user()) ? self::textOf($connection->server_access, $connection->user) : $connection->server_access->value) . '.label');
+    }
+
+    /** For someone who only sees their own servers, "all servers" would sound like the whole panel. */
+    private static function textOf(ServerAccess $access, User $user): string
+    {
+        return $access === ServerAccess::All && !$user->can('viewAny', Server::class) ? 'all_mine' : $access->value;
     }
 
     private static function preset(string $preset, Scopes $grantable): Scopes

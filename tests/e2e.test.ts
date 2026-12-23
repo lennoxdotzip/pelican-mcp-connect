@@ -538,6 +538,19 @@ describe('limits', () => {
         expect([isDisabled(all, 'all'), isDisabled(all, 'own'), isDisabled(all, 'selected'), all.includes(hint)]).toEqual([false, true, true, true]);
     });
 
+    test('"all servers" is only called that for those who see the servers of others', async () => {
+        await signIn(member);
+        await signIn(root);
+        for (const [browser, mine] of [[member, true], [root, false]] as const) {
+            for (const url of [authorizeUrl(await register(), pkce().challenge), '/profile']) {
+                const { html } = await browser.open(url);
+                expect([url, html.includes('All my servers'), html.includes('All servers')]).toEqual([url, mine, !mine]);
+            }
+        }
+        // The list of all connections in the admin area.
+        expect((await root.open('/admin/mcp-connections')).html).not.toContain('All my servers');
+    });
+
     test('admin tools need the role', async () => {
         const session = await signIn(member, { 'data.preset': 'all', 'data.levels.admin': 'write' });
         expect(session.scope).not.toContain('admin');
