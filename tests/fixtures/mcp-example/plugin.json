@@ -1,0 +1,16 @@
+{
+    "id": "mcp-example",
+    "name": "MCP Example",
+    "author": "Lennox",
+    "version": "1.0.0",
+    "description": "Shows how a plugin offers tools through MCP Connect. Used by the tests.",
+    "category": "plugin",
+    "url": null,
+    "update_url": null,
+    "namespace": "LaGameTV\\McpExample",
+    "class": "McpExamplePlugin",
+    "panels": null,
+    "panel_version": null,
+    "api_version": 1,
+    "composer_packages": null
+}

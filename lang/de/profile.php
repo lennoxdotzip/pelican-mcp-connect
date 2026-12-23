@@ -1,0 +1,40 @@
+<?php
+
+return [
+    'tab' => 'MCP',
+    'connect' => [
+        'heading' => 'Agent verbinden',
+        'description' => 'Lassen Sie Claude oder einen anderen KI-Agenten über das Model Context Protocol mit Ihren Servern arbeiten. Sie melden sich einmal im Browser an und legen dort fest, was er darf.',
+        'read_only' => 'MCP ist auf diesem Panel nur lesend verfügbar. Agenten können nichts ändern, egal was unten eingestellt ist.',
+        'endpoint' => 'Adresse des MCP-Servers',
+        'endpoint_help' => 'In claude.ai und Claude Desktop als benutzerdefinierten Connector hinzufügen. Andere Clients: Transport „HTTP“.',
+        'command_help' => 'Einmal ausführen, dann in Claude Code /mcp eingeben und „Authenticate“ wählen. Ihr Browser öffnet sich.',
+    ],
+    'connections' => [
+        'heading' => 'Verbundene Agenten',
+        'description' => 'Jeder hat seinen eigenen Zugriff, den Sie jederzeit ändern oder beenden können. Änderungen gelten sofort.',
+        'empty' => 'Es ist noch nichts verbunden.',
+    ],
+    'name' => 'Name',
+    'edit' => 'Zugriff ändern',
+    'edit_description' => 'Gilt ab der nächsten Anfrage. Der Agent muss sich nicht neu anmelden.',
+    'saved' => 'Der Zugriff wurde geändert.',
+    'disconnect' => 'Verbindung trennen',
+    'disconnect_description' => 'Der Agent verliert sofort den Zugriff und muss neu verbunden werden.',
+    'disconnected' => 'Die Verbindung wurde getrennt.',
+    'never_used' => 'Nie benutzt',
+    'last_used' => 'Benutzt :time',
+    'connected' => 'Verbunden :time',
+    'expires' => 'Läuft ab :time',
+    'token' => [
+        'badge' => 'Token',
+        'create' => 'Token erstellen',
+        'submit' => 'Erstellen',
+        'description' => 'Für Agenten ohne Browser, z. B. auf einem Server. Wird als „Authorization: Bearer …“ gesendet. Nutzen Sie die Anmeldung im Browser, wo immer sie möglich ist.',
+        'name_placeholder' => 'z. B. Cloud-Agent',
+        'expires' => 'Gültig für',
+        'expires_options' => ['30' => '30 Tage', '90' => '90 Tage', '365' => 'Ein Jahr', 'never' => 'Bis ich ihn lösche'],
+        'created' => 'Token erstellt',
+        'created_help' => 'Kopieren Sie ihn jetzt. Er wird nicht noch einmal angezeigt.',
+    ],
+];

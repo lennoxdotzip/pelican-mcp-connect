@@ -1,0 +1,37 @@
+# PHPStan runs from the root of a Pelican Panel checkout, with this repository
+# at plugins/mcp-connect. The paths below are relative to this file.
+#
+#   cd /path/to/pelican
+#   vendor/bin/phpstan analyse -c plugins/mcp-connect/phpstan.neon
+#
+# Larastan boots the panel from the current working directory, so always run it
+# from the panel root.
+
+includes:
+    - ../../vendor/larastan/larastan/extension.neon
+
+parameters:
+
+    paths:
+        - src
+        - config
+        - database
+        - lang
+        - resources/lang
+
+    # The plugin this one integrates with is not installed where PHPStan runs.
+    scanFiles:
+        - tests/stubs/resource-pack.php
+
+    level: 6
+
+    # Same ignores as the official pelican-dev/plugins repository. They may not
+    # match anything in this plugin, so don't report them as unmatched.
+    ignoreErrors:
+        -
+            identifier: missingType.generics
+            reportUnmatched: false
+        -
+            identifier: larastan.noEnvCallsOutsideOfConfig
+            reportUnmatched: false
+

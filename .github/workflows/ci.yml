@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.x
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Start a panel with the plugin
+        run: bun run panel up
+
+      - name: Run tests
+        run: bun run test
+
+      - name: Show the panel's log
+        if: failure()
+        run: docker exec mcp-connect-test sh -c 'tail -n 200 storage/logs/*.log'
+
+  lint:
+    name: Lint (panel ${{ matrix.panel }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # The release this plugin is tested against, and the development branch.
+        panel: [ v1.0.0, main ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate plugin.json
+        run: php .github/scripts/validate-plugin-json.php
+
+      - name: Clone Pelican Panel
+        run: git clone --depth=1 --branch "${{ matrix.panel }}" https://github.com/pelican/panel.git "$RUNNER_TEMP/pelican"
+
+      - name: Install panel dependencies
+        working-directory: ${{ runner.temp }}/pelican
+        run: |
+          composer install --no-interaction --no-progress --no-scripts
+          cp .env.example .env
+
+      - name: Copy plugin into the panel
+        run: |
+          mkdir -p "$RUNNER_TEMP/pelican/plugins/mcp-connect"
+          rsync -a --exclude=.git "$GITHUB_WORKSPACE/" "$RUNNER_TEMP/pelican/plugins/mcp-connect/"
+
+      - name: Run Pint
+        working-directory: ${{ runner.temp }}/pelican
+        run: vendor/bin/pint --test --config plugins/mcp-connect/pint.json plugins/mcp-connect
+
+      - name: Run PHPStan
+        working-directory: ${{ runner.temp }}/pelican
+        run: vendor/bin/phpstan analyse --configuration=plugins/mcp-connect/phpstan.neon --memory-limit=-1 --error-format=github --no-progress

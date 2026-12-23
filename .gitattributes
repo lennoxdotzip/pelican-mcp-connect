@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.png binary
+
+# Development-only files, left out of `git archive` and GitHub source downloads
+/.github           export-ignore
+/scripts           export-ignore
+/tests             export-ignore
+/.gitattributes    export-ignore
+/.gitignore        export-ignore
+/bun.lock          export-ignore
+/package.json      export-ignore
+/phpstan.neon      export-ignore
+/pint.json         export-ignore
+/tsconfig.json     export-ignore

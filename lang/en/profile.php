@@ -1,0 +1,40 @@
+<?php
+
+return [
+    'tab' => 'MCP',
+    'connect' => [
+        'heading' => 'Connect an agent',
+        'description' => 'Let Claude or another AI agent work with your servers through the Model Context Protocol. You sign in once in the browser and choose there what it may do.',
+        'read_only' => 'MCP is read-only on this panel. Agents cannot change anything, whatever is set below.',
+        'endpoint' => 'Address of the MCP server',
+        'endpoint_help' => 'In claude.ai and Claude Desktop, add it as a custom connector. Other clients: transport "HTTP".',
+        'command_help' => 'Run this once, then type /mcp in Claude Code and choose "Authenticate". Your browser opens.',
+    ],
+    'connections' => [
+        'heading' => 'Connected agents',
+        'description' => 'Each one has its own access, which you can change or end at any time. Changes apply immediately.',
+        'empty' => 'Nothing is connected yet.',
+    ],
+    'name' => 'Name',
+    'edit' => 'Change access',
+    'edit_description' => 'Applies to the next request. The agent does not have to sign in again.',
+    'saved' => 'The access was changed.',
+    'disconnect' => 'Disconnect',
+    'disconnect_description' => 'The agent loses access immediately and has to be connected again.',
+    'disconnected' => 'The agent was disconnected.',
+    'never_used' => 'Never used',
+    'last_used' => 'Used :time',
+    'connected' => 'Connected :time',
+    'expires' => 'Expires :time',
+    'token' => [
+        'badge' => 'Token',
+        'create' => 'Create token',
+        'submit' => 'Create',
+        'description' => 'For agents without a browser, e.g. on a server. Send it as "Authorization: Bearer …". Prefer the sign-in through the browser wherever it works.',
+        'name_placeholder' => 'e.g. Cloud agent',
+        'expires' => 'Valid for',
+        'expires_options' => ['30' => '30 days', '90' => '90 days', '365' => 'One year', 'never' => 'Until I delete it'],
+        'created' => 'Token created',
+        'created_help' => 'Copy it now. It is not shown again.',
+    ],
+];

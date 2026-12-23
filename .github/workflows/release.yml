@@ -1,0 +1,56 @@
+name: Release
+
+# Push a tag like v1.2.3 (matching "version" in plugin.json) to publish a release with
+# mcp-connect-<version>.zip. Runs all checks first.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Build and publish
+    needs: check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Check that the tag matches plugin.json
+        run: |
+          version="$(jq -r .version plugin.json)"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match version ${version} in plugin.json."
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.x
+
+      - name: Build the release zip
+        run: |
+          bun install --frozen-lockfile
+          bun run release
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The CHANGELOG section of this version, without its heading.
+          awk -v v="${VERSION}" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > dist/notes.md
+          gh release create "${GITHUB_REF_NAME}" "dist/mcp-connect-${VERSION}.zip" --title "MCP Connect ${VERSION}" --notes-file dist/notes.md --verify-tag

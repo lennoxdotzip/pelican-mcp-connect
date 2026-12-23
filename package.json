@@ -1,0 +1,19 @@
+{
+  "name": "pelican-mcp-connect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dev tooling for the Pelican Panel \"MCP Connect\" plugin (not needed at runtime).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "panel": "bash tests/panel.sh",
+    "test": "bun test tests/e2e.test.ts",
+    "typecheck": "tsc --noEmit",
+    "release": "bun scripts/release.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.3",
+    "fflate": "0.8.2",
+    "typescript": "5.9.3"
+  }
+}
