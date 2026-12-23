@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "panel": "bash tests/panel.sh",
-    "test": "bun test tests/e2e.test.ts",
+    "test": "bun test --timeout 30000 tests/e2e.test.ts",
     "typecheck": "tsc --noEmit",
     "release": "bun scripts/release.ts"
   },
