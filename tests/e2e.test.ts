@@ -129,19 +129,25 @@ describe('sign-in', () => {
 
     test('failed attempts do not block valid tokens', async () => {
         const { clientId, refresh, mcp } = await signIn(member);
-        // One after the other, because the file cache does not count parallel requests reliably.
-        const untilLimited = async (attempt: () => Promise<{ status: number }>) => {
-            for (let i = 0; i < 200; i++) {
-                if ((await attempt()).status === 429) return true;
-            }
-            return false;
-        };
-        expect(await untilLimited(() => new Mcp('wrong').raw({ id: 1, method: 'ping' }))).toBe(true);
+        const wrong = await Promise.all(Array.from({ length: 80 }, () => new Mcp('wrong').raw({ id: 1, method: 'ping' })));
+        expect(wrong.every(({ status }) => status === 401)).toBe(true);
         expect((await mcp.raw({ id: 1, method: 'ping' })).status).toBe(200);
         const grant = (token: string) => post('/token', { grant_type: 'refresh_token', refresh_token: token, client_id: clientId });
-        expect(await untilLimited(() => grant('wrong'))).toBe(true);
-        expect((await grant(refresh)).status).toBe(200);
+        const failed = await Promise.all(Array.from({ length: 130 }, () => grant('wrong')));
+        expect(failed.every(({ body }) => body.error === 'invalid_grant')).toBe(true);
+        // Renewing is limited for each connection, without ending it.
+        let current = refresh;
+        let last = await grant(current);
+        for (let i = 0; i < 30 && last.status === 200; i++) {
+            current = last.body.refresh_token;
+            last = await grant(current);
+        }
+        expect(last.status).toBe(429);
+        expect((await mcp.raw({ id: 1, method: 'ping' })).status).toBe(200);
+        const other = await signIn(member);
+        expect((await post('/token', { grant_type: 'refresh_token', refresh_token: other.refresh, client_id: other.clientId })).status).toBe(200);
         resetLimits();
+        expect((await grant(current)).status).toBe(200);
     }, 30_000);
 
     test('registrations nobody uses make room for new ones', async () => {
@@ -560,6 +566,7 @@ describe('limits', () => {
         expect(created.json().username).toBe('made');
         expect((await mcp.call('admin_write', { method: 'POST', path: '/users', body: {} })).text).toContain('email');
         expect((await mcp.call('admin_read', { path: `/servers/${ids.lobbyId}/databases`, query: { include: 'password' } })).text).toContain('Not available in query: include');
+        expect((await mcp.call('admin_write', { method: 'POST', path: `/servers/${ids.lobbyId}/databases`, body: { database: 'x', remote: '%', host: 1, include: 'password' } })).text).toContain('"include" is not available');
         // Accounts and stored secrets can't be redirected, but the current values are accepted.
         const change = (path: string, body: object) => mcp.call('admin_write', { method: 'PATCH', path, body });
         const user = { email: 'member@example.com', username: 'member' };

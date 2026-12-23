@@ -11,11 +11,11 @@ Security fixes from two code reviews. Updating is recommended, above all if agen
 ### Bug Fixes
 
 * **admin:** `admin_write` no longer changes the email of a user, sets a password for a new one, or changes the address of a node or database host. The first could take over an account, the last made the panel send a stored secret to another machine.
-* **admin:** `admin_read` no longer accepts `include`, which could show the passwords of databases
+* **admin:** `admin_read` and `admin_write` no longer accept `include`, which could show the passwords of databases
 * **servers:** `get_server_activity` leaves out details, such as console commands, if the connection does not have their area
 * **servers:** a search for `!` works
 * **oauth:** allowing an agent requires two-factor authentication to be set up, if the panel does
-* **oauth:** failed attempts from an IP address no longer block valid tokens from the same one
+* **oauth:** failed attempts from an IP address no longer block others from the same one. Renewing tokens is limited per connection instead.
 * **oauth:** applications that registered without anyone signing in are removed after a week, and limited in number
 * **oauth:** redirect addresses have to be plain ASCII, so the consent page can't show a look-alike name
 

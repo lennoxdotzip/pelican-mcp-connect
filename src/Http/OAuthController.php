@@ -18,6 +18,8 @@ use Lennoxdotzip\McpConnect\OAuth\TokenService;
  */
 final readonly class OAuthController
 {
+    private const int REGISTRATIONS_PER_MINUTE = 20;
+
     public function __construct(private ClientRegistry $clients, private TokenService $tokens) {}
 
     /** RFC 9728 */
@@ -58,7 +60,7 @@ final readonly class OAuthController
     public function register(Request $request): JsonResponse
     {
         return $this->handle(function () use ($request) {
-            self::limit($request, 'register', 20);
+            self::limitRegistrations($request);
             $client = $this->clients->register($request->json()->all());
 
             return new JsonResponse([
@@ -79,7 +81,7 @@ final readonly class OAuthController
             $clientId = self::parameter($request, 'client_id');
             AuthorizationRequest::checkResource($request->post('resource'));
 
-            $grant = fn (): array => match ($request->post('grant_type')) {
+            return new JsonResponse(match ($request->post('grant_type')) {
                 'authorization_code' => $this->tokens->exchangeCode(
                     self::parameter($request, 'code'),
                     $clientId,
@@ -88,16 +90,7 @@ final readonly class OAuthController
                 ),
                 'refresh_token' => $this->tokens->refresh(self::parameter($request, 'refresh_token'), $clientId),
                 default => throw new OAuthException('unsupported_grant_type', 'Use authorization_code or refresh_token.'),
-            };
-
-            try {
-                return new JsonResponse($grant());
-            } catch (OAuthException $exception) {
-                // Only failures are limited, so nobody can keep others from signing in.
-                self::limit($request, 'token', 120);
-
-                throw $exception;
-            }
+            });
         });
     }
 
@@ -127,11 +120,19 @@ final readonly class OAuthController
     }
 
     /** @throws OAuthException */
-    private static function limit(Request $request, string $name, int $perMinute): void
+    private static function limitRegistrations(Request $request): void
     {
-        $key = "mcp-connect:$name:" . $request->ip();
+        $address = (string) inet_pton((string) $request->ip());
 
-        if (RateLimiter::tooManyAttempts($key, $perMinute)) {
+        // With IPv6, one connection to the internet has at least a whole /64 network. Addresses that
+        // start with zeros are IPv4 in another notation.
+        if (strlen($address) === 16 && !str_starts_with($address, str_repeat("\0", 8))) {
+            $address = substr($address, 0, 8);
+        }
+
+        $key = 'mcp-connect:register:' . bin2hex($address);
+
+        if (RateLimiter::tooManyAttempts($key, self::REGISTRATIONS_PER_MINUTE)) {
             throw new OAuthException('temporarily_unavailable', 'Too many requests. Try again in a minute.', 429);
         }
 

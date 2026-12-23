@@ -129,6 +129,11 @@ final class AdminTools
      */
     private static function checkBody(string $method, string $path, array $body): void
     {
+        // The panel also reads it from the body, and answers with the password of a new database.
+        if (array_key_exists('include', $body)) {
+            throw new ToolError('"include" is not available here.');
+        }
+
         if (preg_match('#^/users(/|$)#D', $path) && array_key_exists('password', $body)) {
             throw new ToolError('Passwords of users cannot be set through MCP. New users get an email to choose one.');
         }

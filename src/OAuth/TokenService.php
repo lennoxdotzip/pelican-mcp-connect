@@ -5,6 +5,7 @@ namespace Lennoxdotzip\McpConnect\OAuth;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Lennoxdotzip\McpConnect\Access\Settings;
 use Lennoxdotzip\McpConnect\Models\Client;
@@ -21,6 +22,8 @@ final class TokenService
      * a used one keeps working for a moment. Later use means that it was copied.
      */
     private const int REFRESH_GRACE_SECONDS = 60;
+
+    private const int REFRESHES_PER_MINUTE = 20;
 
     public function issueCode(Connection $connection, AuthorizationRequest $request): string
     {
@@ -94,6 +97,11 @@ final class TokenService
                 $connection->delete();
 
                 return 'The refresh token was already used.';
+            }
+
+            // Every renewal adds rows, and a working agent needs one per hour.
+            if (!RateLimiter::attempt("mcp-connect:refresh:$connection->id", self::REFRESHES_PER_MINUTE, fn () => true)) {
+                throw new OAuthException('temporarily_unavailable', 'Too many requests. Try again in a minute.', 429);
             }
 
             if ($token->used_at === null) {

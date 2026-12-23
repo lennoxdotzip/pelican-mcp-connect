@@ -32,7 +32,7 @@ then works with all your servers, with your rights and never more than that.
 - Pelican Panel 1.0
 - `APP_URL` in the panel's `.env` is the address you open the panel with, including `https://`
 - If the panel is behind a reverse proxy, `TRUSTED_PROXIES` in the `.env` contains its address. Otherwise all
-  users seem to have the same IP address and share the limits for new sign-ins.
+  users seem to have the same IP address and share the limit for registering new agents.
 - For claude.ai and other agents in the cloud, the panel has to be reachable from the internet
 
 ## Installation

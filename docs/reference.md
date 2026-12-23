@@ -73,7 +73,8 @@ of the conversation. As on the plugin's own page, only Minecraft servers are sup
 - **A new password** ends all browser sign-ins of agents. Personal tokens stay valid, like API keys. Delete them
   in the MCP tab.
 - **Metadata documents** are only loaded from public addresses, without following redirects.
-- **Limits per IP address** apply to new registrations and to failed attempts, never to a valid token.
+- **Limits** apply to new registrations per IP address, and to requests and renewals per connection. No one can use
+  them up for others who are already signed in.
 - **Panel permissions** are enforced by the panel: most tools call its client API as the user. The few things
   that API does not offer check the same permissions themselves.
 

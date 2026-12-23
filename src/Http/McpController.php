@@ -21,8 +21,6 @@ use Lennoxdotzip\McpConnect\Support\CurrentConnection;
 
 final readonly class McpController
 {
-    private const int FAILED_LOGINS_PER_MINUTE = 60;
-
     public function __construct(
         private Application $app,
         private McpServer $server,
@@ -89,18 +87,8 @@ final readonly class McpController
         $connection = $token === null || $token === '' ? null : $this->tokens->authenticate($token);
 
         if ($connection === null) {
-            if ($token !== null && $token !== '') {
-                // Only failures are limited. Behind a proxy that the panel does not trust, everyone has
-                // the same address, and nobody may lock out those with a valid token.
-                $failures = 'mcp-connect:failed:' . $request->ip();
-
-                if (RateLimiter::tooManyAttempts($failures, self::FAILED_LOGINS_PER_MINUTE)) {
-                    return self::throttled(RateLimiter::availableIn($failures));
-                }
-
-                RateLimiter::hit($failures);
-            }
-
+            // Not limited by address: tokens are too long to guess, and behind a proxy that the panel does
+            // not trust, a limit would hit everyone. Agents also need this answer to renew their token.
             $header = 'Bearer resource_metadata="' . Settings::panelUrl() . '/.well-known/oauth-protected-resource/' . Settings::PATH . '"'
                 . ($token === null || $token === '' ? '' : ', error="invalid_token"');
 
