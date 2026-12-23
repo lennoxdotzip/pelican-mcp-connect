@@ -58,4 +58,4 @@ A tool with an invalid name or scope is left out, with a warning in the panel's 
   for example `$context->user->can(SubuserPermission::FileUpdate, $server)`.
 - `throw new ToolError('…')` tells the agent what went wrong. The text of other exceptions is not shown.
 
-Entries you write with the panel's `Activity` facade automatically name the agent.
+Entries you write with the panel's `Activity` facade automatically name the user and the agent.

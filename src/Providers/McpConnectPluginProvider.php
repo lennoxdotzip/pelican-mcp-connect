@@ -10,6 +10,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\FileLoader;
 use Lennoxdotzip\McpConnect\Access\Gatekeeper;
 use Lennoxdotzip\McpConnect\Console\Commands\PruneCommand;
+use Lennoxdotzip\McpConnect\Filament\ActivityTables;
 use Lennoxdotzip\McpConnect\Filament\Pages\Authorize;
 use Lennoxdotzip\McpConnect\Filament\ProfileTab;
 use Lennoxdotzip\McpConnect\Integrations\ResourcePackTools;
@@ -32,6 +33,7 @@ final class McpConnectPluginProvider extends ServiceProvider
         });
 
         self::attempt('add the profile tab', ProfileTab::register(...));
+        self::attempt('extend the activity logs', ActivityTables::register(...));
     }
 
     public function boot(): void

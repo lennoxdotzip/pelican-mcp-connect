@@ -387,6 +387,19 @@ describe('tools', () => {
         expect(entries.length).toBeGreaterThan(5);
         const property = php("echo App\\Models\\ActivityLog::query()->where('event', 'server:power.stop')->first()->properties['mcp'];");
         expect(property).toBe('Test client');
+        expect(php("echo App\\Models\\ActivityLog::query()->whereNotNull('properties->mcp')->whereNull('actor_id')->count();")).toBe('0');
+        // Something the user did without an agent, to tell apart.
+        php(`App\\Facades\\Activity::event('server:settings.rename')->actor(App\\Models\\User::query()->find(${ids.memberId}))->subject(App\\Models\\Server::query()->find(${ids.lobbyId}))->property(['old' => 'a', 'new' => 'by-hand'])->log();`);
+        for (const [browser, path] of [[member, `/server/${ids.lobby}/activities`], [root, '/admin/activities']] as const) {
+            const filtered = async (value: string) => {
+                const page = await browser.open(path);
+                expect([path, page.response.status]).toEqual([path, 200]);
+                return (await page.call('&quot;tableFilters&quot;', '$refresh', { 'tableFilters.mcp.value': value })).html;
+            };
+            const [all, only, without] = [await filtered(''), await filtered('1'), await filtered('0')];
+            expect([path, all.includes('by-hand'), only.includes('by-hand'), without.includes('by-hand')]).toEqual([path, true, false, true]);
+            expect([path, all.includes('By the agent'), only.includes('By the agent'), without.includes('By the agent')]).toEqual([path, true, true, false]);
+        }
     });
 
     test('bad arguments are explained', async () => {

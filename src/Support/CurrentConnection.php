@@ -11,6 +11,8 @@ use Lennoxdotzip\McpConnect\Models\Connection;
  */
 final class CurrentConnection
 {
+    public const string PROPERTY = 'mcp';
+
     private ?Connection $connection = null;
 
     public function set(Connection $connection): void
@@ -21,7 +23,12 @@ final class CurrentConnection
     public function label(ActivityLog $activity): void
     {
         if ($this->connection !== null) {
-            $activity->properties = collect($activity->properties)->put('mcp', $this->connection->name);
+            // Tools that do not go through the panel's API have no signed-in user, which would show as "System".
+            if ($activity->actor_id === null) {
+                $activity->actor()->associate($this->connection->user);
+            }
+
+            $activity->properties = collect($activity->properties)->put(self::PROPERTY, $this->connection->name);
         }
     }
 }

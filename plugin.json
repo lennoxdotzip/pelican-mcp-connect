@@ -2,7 +2,7 @@
     "id": "mcp-connect",
     "name": "MCP Connect",
     "author": "Lennox",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Connect Claude and other AI agents to your whole Pelican account: sign in through the browser, choose what they may access.",
     "category": "plugin",
     "url": "https://github.com/lennoxdotzip/pelican-mcp-connect",

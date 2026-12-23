@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5]
+
+### Features
+
+* **activity:** the activity logs of a server and of the panel mark what an agent did with a robot, show its name on hover, and can be filtered by it
+
+### Bug Fixes
+
+* **resource-packs:** the activity log names the user instead of "System"
+
 ## [1.0.4]
 
 ### Features

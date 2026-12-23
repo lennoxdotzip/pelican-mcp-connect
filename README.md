@@ -20,7 +20,7 @@ then works with all your servers, with your rights and never more than that.
 - **Roles decide who has MCP.** Without the permission there is no tab, no sign-in and no access.
 - **55 tools** for power, console, files, backups, databases, schedules, ports, settings, users and the admin
   area. An agent only sees the ones it may use.
-- **The activity log** of a server names the agent behind each action.
+- **The activity log** names the agent behind each action, and can show only what agents did.
 - **Resource packs:** works with
   [Minecraft Resourcepack Provider](https://github.com/FreshDoktor/Pelican-RessourcePack-Provider) if it is
   installed. Other plugins can [add their own tools](docs/extending.md).
