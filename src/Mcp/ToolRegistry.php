@@ -1,19 +1,19 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Mcp;
+namespace Lennoxdotzip\McpConnect\Mcp;
 
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\McpTools;
-use LennoxDotZip\McpConnect\Tools\AdminTools;
-use LennoxDotZip\McpConnect\Tools\BackupTools;
-use LennoxDotZip\McpConnect\Tools\ConsoleTools;
-use LennoxDotZip\McpConnect\Tools\DatabaseTools;
-use LennoxDotZip\McpConnect\Tools\FileTools;
-use LennoxDotZip\McpConnect\Tools\NetworkTools;
-use LennoxDotZip\McpConnect\Tools\ScheduleTools;
-use LennoxDotZip\McpConnect\Tools\ServerTools;
-use LennoxDotZip\McpConnect\Tools\SettingsTools;
-use LennoxDotZip\McpConnect\Tools\UserTools;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\McpTools;
+use Lennoxdotzip\McpConnect\Tools\AdminTools;
+use Lennoxdotzip\McpConnect\Tools\BackupTools;
+use Lennoxdotzip\McpConnect\Tools\ConsoleTools;
+use Lennoxdotzip\McpConnect\Tools\DatabaseTools;
+use Lennoxdotzip\McpConnect\Tools\FileTools;
+use Lennoxdotzip\McpConnect\Tools\NetworkTools;
+use Lennoxdotzip\McpConnect\Tools\ScheduleTools;
+use Lennoxdotzip\McpConnect\Tools\ServerTools;
+use Lennoxdotzip\McpConnect\Tools\SettingsTools;
+use Lennoxdotzip\McpConnect\Tools\UserTools;
 
 final class ToolRegistry
 {

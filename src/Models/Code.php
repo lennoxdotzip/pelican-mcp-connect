@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Models;
+namespace Lennoxdotzip\McpConnect\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;

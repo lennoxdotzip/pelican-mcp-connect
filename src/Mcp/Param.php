@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Mcp;
+namespace Lennoxdotzip\McpConnect\Mcp;
 
 /**
  * A tool argument: its JSON schema, and the check of what the agent sent.

@@ -1,15 +1,15 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Tools;
+namespace Lennoxdotzip\McpConnect\Tools;
 
 use App\Enums\SubuserPermission;
 use App\Models\Server;
 use App\Repositories\Daemon\DaemonServerRepository;
-use LennoxDotZip\McpConnect\Mcp\Param;
-use LennoxDotZip\McpConnect\Mcp\Tool;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
-use LennoxDotZip\McpConnect\Mcp\ToolError;
-use LennoxDotZip\McpConnect\Panel\Daemon;
+use Lennoxdotzip\McpConnect\Mcp\Param;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\Panel\Daemon;
 
 final class ConsoleTools
 {

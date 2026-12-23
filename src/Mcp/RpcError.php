@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Mcp;
+namespace Lennoxdotzip\McpConnect\Mcp;
 
 use Exception;
 

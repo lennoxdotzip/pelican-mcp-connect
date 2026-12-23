@@ -4,11 +4,17 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.2]
+## [1.0.3]
 
-**Updating from 1.0.1 or older:** disable the plugin, import the new version, restart the panel, then enable it.
+**Updating from 1.0.2 or older:** disable the plugin, import the new version, restart the panel, then enable it.
 Otherwise PHP mixes the old and the new code and the panel marks the plugin as crashed. If that happened, restart
 the panel and enable the plugin. Connections and settings are kept either way.
+
+### Miscellaneous Chores
+
+* spell the PHP namespace `Lennoxdotzip\McpConnect`
+
+## [1.0.2]
 
 ### Bug Fixes
 

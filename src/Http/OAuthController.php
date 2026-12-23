@@ -1,17 +1,17 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Http;
+namespace Lennoxdotzip\McpConnect\Http;
 
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\OAuth\AuthorizationRequest;
-use LennoxDotZip\McpConnect\OAuth\ClientRegistry;
-use LennoxDotZip\McpConnect\OAuth\OAuthException;
-use LennoxDotZip\McpConnect\OAuth\TokenService;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\OAuth\AuthorizationRequest;
+use Lennoxdotzip\McpConnect\OAuth\ClientRegistry;
+use Lennoxdotzip\McpConnect\OAuth\OAuthException;
+use Lennoxdotzip\McpConnect\OAuth\TokenService;
 
 /**
  * The parts of the sign-in that applications talk to. The user only sees the Authorize page.

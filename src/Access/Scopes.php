@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Access;
+namespace Lennoxdotzip\McpConnect\Access;
 
 /**
  * A set of scopes such as `files:read`. The write scope of an area always includes reading it.

@@ -1,12 +1,12 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Providers;
+namespace Lennoxdotzip\McpConnect\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Route;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Http\McpController;
-use LennoxDotZip\McpConnect\Http\OAuthController;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Http\McpController;
+use Lennoxdotzip\McpConnect\Http\OAuthController;
 
 final class McpConnectRoutesProvider extends RouteServiceProvider
 {

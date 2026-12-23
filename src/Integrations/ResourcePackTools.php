@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Integrations;
+namespace Lennoxdotzip\McpConnect\Integrations;
 
 use App\Enums\SubuserPermission;
 use App\Facades\Activity;
@@ -15,12 +15,12 @@ use FreshDoktor\MinecraftResourcePack\Services\ServerPropertiesService;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Route;
-use LennoxDotZip\McpConnect\Mcp\Param;
-use LennoxDotZip\McpConnect\Mcp\Tool;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
-use LennoxDotZip\McpConnect\Mcp\ToolError;
-use LennoxDotZip\McpConnect\Panel\Daemon;
-use LennoxDotZip\McpConnect\Tools\FileTools;
+use Lennoxdotzip\McpConnect\Mcp\Param;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\Panel\Daemon;
+use Lennoxdotzip\McpConnect\Tools\FileTools;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 

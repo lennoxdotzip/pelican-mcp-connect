@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Access;
+namespace Lennoxdotzip\McpConnect\Access;
 
 use App\Models\Server;
 use App\Models\User;

@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Http;
+namespace Lennoxdotzip\McpConnect\Http;
 
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\JsonResponse;
@@ -8,16 +8,16 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Mcp\McpServer;
-use LennoxDotZip\McpConnect\Mcp\RpcError;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\OAuth\RedirectUri;
-use LennoxDotZip\McpConnect\OAuth\TokenService;
-use LennoxDotZip\McpConnect\Panel\PanelApi;
-use LennoxDotZip\McpConnect\Support\CurrentConnection;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Mcp\McpServer;
+use Lennoxdotzip\McpConnect\Mcp\RpcError;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\OAuth\RedirectUri;
+use Lennoxdotzip\McpConnect\OAuth\TokenService;
+use Lennoxdotzip\McpConnect\Panel\PanelApi;
+use Lennoxdotzip\McpConnect\Support\CurrentConnection;
 
 final readonly class McpController
 {

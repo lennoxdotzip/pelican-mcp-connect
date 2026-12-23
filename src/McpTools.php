@@ -1,10 +1,10 @@
 <?php
 
-namespace LennoxDotZip\McpConnect;
+namespace Lennoxdotzip\McpConnect;
 
 use Closure;
-use LennoxDotZip\McpConnect\Access\Area;
-use LennoxDotZip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Access\Area;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
 use Throwable;
 
 /**

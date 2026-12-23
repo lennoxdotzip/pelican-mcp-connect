@@ -1,13 +1,13 @@
 <?php
 
-namespace LennoxDotZip\McpExample\Providers;
+namespace Lennoxdotzip\McpExample\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use LennoxDotZip\McpConnect\Mcp\Param;
-use LennoxDotZip\McpConnect\Mcp\Tool;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
-use LennoxDotZip\McpConnect\Mcp\ToolError;
-use LennoxDotZip\McpConnect\McpTools;
+use Lennoxdotzip\McpConnect\Mcp\Param;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\McpTools;
 
 final class McpExamplePluginProvider extends ServiceProvider
 {

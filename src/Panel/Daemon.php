@@ -1,12 +1,12 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Panel;
+namespace Lennoxdotzip\McpConnect\Panel;
 
 use App\Models\Server;
 use Closure;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
-use LennoxDotZip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
 use Throwable;
 
 /**

@@ -1,8 +1,8 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Tools;
+namespace Lennoxdotzip\McpConnect\Tools;
 
-use LennoxDotZip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
 
 final class Path
 {

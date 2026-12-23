@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\OAuth;
+namespace Lennoxdotzip\McpConnect\OAuth;
 
 /**
  * Loads the metadata document of a client that uses its URL as client id. The URL comes from an

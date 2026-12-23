@@ -1,9 +1,9 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\OAuth;
+namespace Lennoxdotzip\McpConnect\OAuth;
 
 use Illuminate\Support\Str;
-use LennoxDotZip\McpConnect\Models\Client;
+use Lennoxdotzip\McpConnect\Models\Client;
 
 final readonly class ClientRegistry
 {

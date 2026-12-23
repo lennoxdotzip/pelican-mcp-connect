@@ -1,14 +1,14 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Mcp;
+namespace Lennoxdotzip\McpConnect\Mcp;
 
 use App\Models\Server;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\Panel\PanelApi;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Panel\PanelApi;
 
 /**
  * What a tool works with: the user, the connection's limits and the panel's API.

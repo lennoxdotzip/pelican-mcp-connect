@@ -1,14 +1,14 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Console\Commands;
+namespace Lennoxdotzip\McpConnect\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Models\Client;
-use LennoxDotZip\McpConnect\Models\Code;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\Models\Token;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Models\Client;
+use Lennoxdotzip\McpConnect\Models\Code;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Models\Token;
 
 final class PruneCommand extends Command
 {

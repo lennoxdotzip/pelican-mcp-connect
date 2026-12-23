@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Panel;
+namespace Lennoxdotzip\McpConnect\Panel;
 
 use Illuminate\Contracts\Filesystem\FileNotFoundException;
 use Illuminate\Http\Client\ConnectionException;

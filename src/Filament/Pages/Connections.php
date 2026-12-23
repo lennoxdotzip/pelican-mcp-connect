@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Filament\Pages;
+namespace Lennoxdotzip\McpConnect\Filament\Pages;
 
 use App\Enums\TablerIcon;
 use App\Models\User;
@@ -13,10 +13,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Filament\AccessForm;
-use LennoxDotZip\McpConnect\Filament\ProfileTab;
-use LennoxDotZip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Filament\AccessForm;
+use Lennoxdotzip\McpConnect\Filament\ProfileTab;
+use Lennoxdotzip\McpConnect\Models\Connection;
 
 /**
  * All connections of all users, for admins who look after them.

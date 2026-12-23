@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\OAuth;
+namespace Lennoxdotzip\McpConnect\OAuth;
 
 final class RedirectUri
 {

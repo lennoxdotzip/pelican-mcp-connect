@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Models;
+namespace Lennoxdotzip\McpConnect\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
-use LennoxDotZip\McpConnect\Access\Area;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\ServerAccess;
-use LennoxDotZip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Access\Area;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\ServerAccess;
+use Lennoxdotzip\McpConnect\Access\Settings;
 
 /**
  * An application that is signed in to a user's account, or a personal token (without a client).

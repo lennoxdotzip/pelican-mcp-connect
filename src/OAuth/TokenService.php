@@ -1,16 +1,16 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\OAuth;
+namespace Lennoxdotzip\McpConnect\OAuth;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Models\Client;
-use LennoxDotZip\McpConnect\Models\Code;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\Models\Token;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Models\Client;
+use Lennoxdotzip\McpConnect\Models\Code;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Models\Token;
 
 final class TokenService
 {

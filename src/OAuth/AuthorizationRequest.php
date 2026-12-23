@@ -1,10 +1,10 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\OAuth;
+namespace Lennoxdotzip\McpConnect\OAuth;
 
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Models\Client;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Models\Client;
 
 /**
  * A checked request of an application to be signed in.

@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Filament\Pages;
+namespace Lennoxdotzip\McpConnect\Filament\Pages;
 
 use App\Enums\TablerIcon;
 use App\Models\User;
@@ -16,17 +16,17 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Filament\AccessForm;
-use LennoxDotZip\McpConnect\Filament\ProfileTab;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\OAuth\AuthorizationRequest;
-use LennoxDotZip\McpConnect\OAuth\ClientRegistry;
-use LennoxDotZip\McpConnect\OAuth\OAuthException;
-use LennoxDotZip\McpConnect\OAuth\RedirectUri;
-use LennoxDotZip\McpConnect\OAuth\TokenService;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Filament\AccessForm;
+use Lennoxdotzip\McpConnect\Filament\ProfileTab;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\OAuth\AuthorizationRequest;
+use Lennoxdotzip\McpConnect\OAuth\ClientRegistry;
+use Lennoxdotzip\McpConnect\OAuth\OAuthException;
+use Lennoxdotzip\McpConnect\OAuth\RedirectUri;
+use Lennoxdotzip\McpConnect\OAuth\TokenService;
 use Livewire\Attributes\Locked;
 
 /**

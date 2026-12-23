@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect;
+namespace Lennoxdotzip\McpConnect;
 
 use App\Contracts\Plugins\HasPluginSettings;
 use App\Traits\EnvironmentWriterTrait;
@@ -11,9 +11,9 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Panel;
 use Illuminate\Support\Facades\Route;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Filament\Pages\Authorize;
-use LennoxDotZip\McpConnect\Filament\Pages\Connections;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Filament\Pages\Authorize;
+use Lennoxdotzip\McpConnect\Filament\Pages\Connections;
 
 final class McpConnectPlugin implements HasPluginSettings, Plugin
 {

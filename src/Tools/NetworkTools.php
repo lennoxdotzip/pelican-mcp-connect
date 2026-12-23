@@ -1,10 +1,10 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Tools;
+namespace Lennoxdotzip\McpConnect\Tools;
 
-use LennoxDotZip\McpConnect\Mcp\Param;
-use LennoxDotZip\McpConnect\Mcp\Tool;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Mcp\Param;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
 
 final class NetworkTools
 {

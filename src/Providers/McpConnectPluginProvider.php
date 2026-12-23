@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Providers;
+namespace Lennoxdotzip\McpConnect\Providers;
 
 use App\Models\ActivityLog;
 use App\Models\Role;
@@ -8,14 +8,14 @@ use App\Models\User;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Translation\FileLoader;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Console\Commands\PruneCommand;
-use LennoxDotZip\McpConnect\Filament\Pages\Authorize;
-use LennoxDotZip\McpConnect\Filament\ProfileTab;
-use LennoxDotZip\McpConnect\Integrations\ResourcePackTools;
-use LennoxDotZip\McpConnect\McpTools;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\Support\CurrentConnection;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Console\Commands\PruneCommand;
+use Lennoxdotzip\McpConnect\Filament\Pages\Authorize;
+use Lennoxdotzip\McpConnect\Filament\ProfileTab;
+use Lennoxdotzip\McpConnect\Integrations\ResourcePackTools;
+use Lennoxdotzip\McpConnect\McpTools;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Support\CurrentConnection;
 use Livewire\Livewire;
 use Throwable;
 

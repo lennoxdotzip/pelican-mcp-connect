@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpExample;
+namespace Lennoxdotzip\McpExample;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;

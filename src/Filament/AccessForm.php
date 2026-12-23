@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Filament;
+namespace Lennoxdotzip\McpConnect\Filament;
 
 use App\Enums\TablerIcon;
 use App\Models\Server;
@@ -13,11 +13,11 @@ use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
-use LennoxDotZip\McpConnect\Access\Area;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\ServerAccess;
-use LennoxDotZip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\Access\Area;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\ServerAccess;
+use Lennoxdotzip\McpConnect\Models\Connection;
 
 /**
  * "What may it do, and on which servers?" The same questions on the consent page, for a new

@@ -1,6 +1,6 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Filament;
+namespace Lennoxdotzip\McpConnect\Filament;
 
 use App\Enums\TablerIcon;
 use App\Enums\TabPosition;
@@ -22,11 +22,11 @@ use Filament\Support\Enums\Width;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\HtmlString;
-use LennoxDotZip\McpConnect\Access\Gatekeeper;
-use LennoxDotZip\McpConnect\Access\Scopes;
-use LennoxDotZip\McpConnect\Access\Settings;
-use LennoxDotZip\McpConnect\Models\Connection;
-use LennoxDotZip\McpConnect\OAuth\TokenService;
+use Lennoxdotzip\McpConnect\Access\Gatekeeper;
+use Lennoxdotzip\McpConnect\Access\Scopes;
+use Lennoxdotzip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Models\Connection;
+use Lennoxdotzip\McpConnect\OAuth\TokenService;
 
 /**
  * "MCP" on the profile page: how to connect an agent, what is connected, and what each may do.

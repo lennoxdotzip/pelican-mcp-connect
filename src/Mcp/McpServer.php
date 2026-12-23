@@ -1,10 +1,10 @@
 <?php
 
-namespace LennoxDotZip\McpConnect\Mcp;
+namespace Lennoxdotzip\McpConnect\Mcp;
 
 use Illuminate\Http\Request;
-use LennoxDotZip\McpConnect\Access\ServerAccess;
-use LennoxDotZip\McpConnect\Access\Settings;
+use Lennoxdotzip\McpConnect\Access\ServerAccess;
+use Lennoxdotzip\McpConnect\Access\Settings;
 use Throwable;
 
 /**

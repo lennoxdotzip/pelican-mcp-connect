@@ -516,7 +516,7 @@ describe('roles', () => {
     test('a new password ends sign-ins but not personal tokens', async () => {
         const user = await new Browser().login('root');
         const { mcp } = await signIn(user);
-        const token = php(`$c = LennoxDotZip\\McpConnect\\Models\\Connection::query()->create(['user_id' => App\\Models\\User::query()->where('username', 'root')->value('id'), 'name' => 'CI', 'scopes' => ['servers:read'], 'server_access' => 'all', 'server_ids' => []]); echo app(LennoxDotZip\\McpConnect\\OAuth\\TokenService::class)->createPersonalToken($c);`).trim();
+        const token = php(`$c = Lennoxdotzip\\McpConnect\\Models\\Connection::query()->create(['user_id' => App\\Models\\User::query()->where('username', 'root')->value('id'), 'name' => 'CI', 'scopes' => ['servers:read'], 'server_access' => 'all', 'server_ids' => []]); echo app(Lennoxdotzip\\McpConnect\\OAuth\\TokenService::class)->createPersonalToken($c);`).trim();
         const personal = new Mcp(token);
         expect((await personal.call('list_servers')).isError).toBe(false);
         php("App\\Models\\User::query()->where('username', 'root')->first()->update(['password' => Hash::make('another-password')]);");

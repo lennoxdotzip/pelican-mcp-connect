@@ -6,11 +6,11 @@ stays optional: without it, nothing happens.
 Register them in a service provider of your plugin:
 
 ```php
-use LennoxDotZip\McpConnect\Mcp\Param;
-use LennoxDotZip\McpConnect\Mcp\Tool;
-use LennoxDotZip\McpConnect\Mcp\ToolContext;
-use LennoxDotZip\McpConnect\Mcp\ToolError;
-use LennoxDotZip\McpConnect\McpTools;
+use Lennoxdotzip\McpConnect\Mcp\Param;
+use Lennoxdotzip\McpConnect\Mcp\Tool;
+use Lennoxdotzip\McpConnect\Mcp\ToolContext;
+use Lennoxdotzip\McpConnect\Mcp\ToolError;
+use Lennoxdotzip\McpConnect\McpTools;
 
 public function boot(): void
 {
