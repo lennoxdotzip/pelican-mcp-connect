@@ -25,7 +25,7 @@ then works with all your servers, with your rights and never more than that.
   open it to every user in the settings.
 - **55 tools** for power, console, files, backups, databases, schedules, ports, settings, users and the admin
   area. An agent only sees the ones it may use.
-- **The activity log** names the agent behind each action, and can show only what agents did.
+- **The activity log** names the agent behind each action, and can show only what agents did. Your profile lists what your agents did on all your servers.
 - **Resource packs:** works with
   [Minecraft Resourcepack Provider](https://github.com/FreshDoktor/Pelican-RessourcePack-Provider) if it is
   installed. Other plugins can [add their own tools](docs/extending.md).

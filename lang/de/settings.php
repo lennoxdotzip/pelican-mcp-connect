@@ -4,6 +4,8 @@ return [
     'days' => 'Tage',
     'minutes' => 'Minuten',
     'saved' => 'Einstellungen gespeichert',
+    'not_saved' => 'Die Einstellungen wurden nicht gespeichert.',
+    'env_read_only' => 'Die .env-Datei des Panels ist schreibgeschützt. Ändern Sie die Variablen MCP_CONNECT_* dort, wo sie verwaltet wird.',
     'access' => [
         'label' => 'Wer darf MCP benutzen?',
         'roles' => 'Nach Rolle',

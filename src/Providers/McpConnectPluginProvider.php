@@ -11,6 +11,7 @@ use Illuminate\Translation\FileLoader;
 use Lennoxdotzip\McpConnect\Access\Gatekeeper;
 use Lennoxdotzip\McpConnect\Console\Commands\PruneCommand;
 use Lennoxdotzip\McpConnect\Filament\ActivityTables;
+use Lennoxdotzip\McpConnect\Filament\AgentActivity;
 use Lennoxdotzip\McpConnect\Filament\Pages\Authorize;
 use Lennoxdotzip\McpConnect\Filament\ProfileTab;
 use Lennoxdotzip\McpConnect\Integrations\ResourcePackTools;
@@ -40,6 +41,7 @@ final class McpConnectPluginProvider extends ServiceProvider
     {
         self::attempt('start', function () {
             Livewire::component('mcp-connect-authorize', Authorize::class);
+            Livewire::component('mcp-connect-agent-activity', AgentActivity::class);
 
             // First, so that the other plugin can replace these with its own tools one day.
             McpTools::register(ResourcePackTools::PLUGIN, ResourcePackTools::tools(...));

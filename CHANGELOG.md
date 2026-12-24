@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file. Entries are
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type, and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.9]
+
+### Features
+
+* **profile:** the MCP tab shows what your agents did on all your servers, and can be filtered by agent
+
+### Bug Fixes
+
+* **settings:** a message instead of an error if the `.env` file is read-only, for which Pelican 1.0.1 added `PANEL_ENV_READ_ONLY`
+* **oauth:** client metadata is not loaded from IPv6 addresses that stand for a private IPv4 one, however they are written
+
+### Continuous Integration
+
+* test against Pelican 1.0.1 too
+
 ## [1.0.8]
 
 ### Code Refactoring

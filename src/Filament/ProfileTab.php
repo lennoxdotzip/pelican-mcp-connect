@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Callout;
+use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
@@ -58,6 +59,7 @@ final class ProfileTab
             ->schema(fn () => user() === null ? [] : [
                 self::connectSection(),
                 self::connectionsSection(user()),
+                self::activitySection(),
             ]);
     }
 
@@ -126,6 +128,16 @@ final class ProfileTab
                     ->state(trans(self::LANG . 'connections.empty'))
                     ->visible(fn (Get $get) => blank($get(self::CONNECTIONS))),
             ]);
+    }
+
+    private static function activitySection(): Section
+    {
+        return Section::make(trans('mcp-connect::activity.heading'))
+            ->description(trans('mcp-connect::activity.description'))
+            ->icon(TablerIcon::History)
+            ->inlineLabel(false)
+            ->collapsible()
+            ->schema([Livewire::make(AgentActivity::class)]);
     }
 
     private static function createTokenAction(User $user): Action

@@ -11,6 +11,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Panel;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 use Lennoxdotzip\McpConnect\Access\Settings;
 use Lennoxdotzip\McpConnect\Filament\Pages\Authorize;
@@ -93,6 +94,13 @@ final class McpConnectPlugin implements HasPluginSettings, Plugin
     /** @param  array<mixed, mixed>  $data */
     public function saveSettings(array $data): void
     {
+        // Some panels manage their .env elsewhere, and since 1.0.1 there is a setting for that.
+        if (config('panel.env_read_only') || !is_writable(App::environmentFilePath())) {
+            Notification::make()->title(self::trans('not_saved'))->body(self::trans('env_read_only'))->danger()->send();
+
+            return;
+        }
+
         $this->writeToEnvironment([
             'MCP_CONNECT_ACCESS' => ($data['access'] ?? null) === 'everyone' ? 'everyone' : 'roles',
             'MCP_CONNECT_READ_ONLY' => ($data['read_only'] ?? false) ? 'true' : 'false',

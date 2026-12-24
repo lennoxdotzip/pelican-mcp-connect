@@ -4,6 +4,8 @@ return [
     'days' => 'days',
     'minutes' => 'minutes',
     'saved' => 'Settings saved',
+    'not_saved' => 'The settings were not saved.',
+    'env_read_only' => 'The .env file of the panel is read-only. Change the MCP_CONNECT_* variables where it is managed.',
     'access' => [
         'label' => 'Who may use MCP?',
         'roles' => 'By role',

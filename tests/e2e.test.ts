@@ -107,7 +107,7 @@ describe('sign-in', () => {
     });
 
     test('metadata documents are not loaded from private addresses', async () => {
-        for (const client of ['https://127.0.0.1/client.json', 'https://localhost/client.json', 'https://host.docker.internal/client.json', 'https://169.254.169.254/x', 'https://[::1]/x']) {
+        for (const client of ['https://127.0.0.1/client.json', 'https://localhost/client.json', 'https://host.docker.internal/client.json', 'https://169.254.169.254/x', 'https://[::1]/x', 'https://[0:0:0:0:ffff:0:7f00:1]/x', 'https://[0064:ff9b::7f00:1]/x', 'https://[2002:7f00:1::]/x']) {
             const page = await member.open(authorizeUrl(client, pkce().challenge));
             expect(page.html).toContain('The client metadata');
         }
@@ -461,6 +461,25 @@ describe('tools', () => {
         }
     });
 
+    test('the profile lists what the own agents did on all servers', async () => {
+        const log = (event: string, actor: string, server: string, name: string, agent: string | null) =>
+            `App\\Facades\\Activity::event('${event}')->actor(App\\Models\\User::query()->firstWhere('username', '${actor}'))->subject(App\\Models\\Server::query()->firstWhere('uuid_short', '${server}'))->property(['old' => 'x', 'new' => '${name}'${agent ? `, 'mcp' => '${agent}'` : ''}])->log();`;
+        php([
+            log('server:settings.rename', 'member', ids.survival, 'on-survival', 'Agent One'),
+            log('server:settings.rename', 'member', ids.shared, 'on-shared', 'Agent Two'),
+            log('server:settings.rename', 'member', ids.foreign, 'on-foreign', 'Agent Two'),
+            log('server:settings.rename', 'member', ids.lobby, 'without-agent', null),
+            log('server:settings.rename', 'root', ids.lobby, 'of-root', 'Agent Root'),
+        ].join(' '));
+        const names = ['on-survival', 'on-shared', 'on-foreign', 'without-agent', 'of-root', 'Agent Root'];
+        const seen = (html: string) => names.filter((name) => html.includes(name));
+        const page = await member.open('/profile');
+        const filtered = async (agent: string) => seen((await page.call('mcp-connect-agent-activity', '$refresh', { 'tableFilters.agent.value': agent })).html);
+        expect(await filtered('')).toEqual(['on-survival', 'on-shared']);
+        expect(await filtered('Agent One')).toEqual(['on-survival']);
+        expect(await filtered('Agent Two')).toEqual(['on-shared']);
+    });
+
     test('details of the activity need the area they belong to', async () => {
         php(`foreach (['server:console.command' => ['command' => 'secret-command'], 'server:startup.edit' => ['new' => 'secret-value'], 'audit:server.update' => ['new' => 'secret-audit']] as $event => $properties) App\\Facades\\Activity::event($event)->subject(App\\Models\\Server::query()->find(${ids.lobbyId}))->property($properties + ['mcp' => 'Some agent'])->log();`);
         const seen = async (levels: Record<string, string>) => {
@@ -653,6 +672,16 @@ describe('roles', () => {
         php("DB::table('mcp_connect_connections')->where('name', 'CI')->update(['expires_at' => now()->subMinute()]);");
         expect((await personal.raw({ id: 1, method: 'ping' })).status).toBe(401);
     });
+});
+
+test('settings are not saved to a read-only .env', () => {
+    php("$file = app()->environmentFilePath(); file_put_contents($file, preg_replace('/^MCP_CONNECT_.*\\n?/m', '', file_get_contents($file)));");
+    const save = (readOnly: boolean) => php(`config(['panel.env_read_only' => ${readOnly}]);
+        app()->instance(Filament\\Notifications\\NotificationMailbox::class, new class extends Filament\\Notifications\\NotificationMailbox { public function push(array $notification): void { echo $notification['title']; } });
+        (new Lennoxdotzip\\McpConnect\\McpConnectPlugin())->saveSettings(['rate_limit' => ${readOnly ? 999 : 180}]);
+        echo str_contains(file_get_contents(app()->environmentFilePath()), 'MCP_CONNECT_RATE_LIMIT=') ? ', written' : '';`);
+    expect(save(true)).toBe('The settings were not saved.');
+    expect(save(false)).toEndWith(', written');
 });
 
 test('clean-up removes what expired and keeps the rest', async () => {
