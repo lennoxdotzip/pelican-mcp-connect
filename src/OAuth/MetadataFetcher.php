@@ -96,14 +96,23 @@ final class MetadataFetcher
 
         foreach ($addresses as $address) {
             // Global addresses only: no private, loopback, link-local, shared or documentation ranges.
-            $mapped = str_contains($address, ':') && preg_match('/^(::ffff:|::|64:ff9b:|2002:)/i', $address);
-
-            if ($mapped || filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE) === false) {
+            if (!self::isNative($address) || filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE) === false) {
                 throw self::failure('The client metadata is not on a public address.');
             }
         }
 
         return $addresses[0] ?? throw self::failure('The host of the client metadata was not found.');
+    }
+
+    /**
+     * Whether it is not an IPv6 address that stands for an IPv4 one, which could be private. All public
+     * ones are in 2000::/3, and 2002::/16 is 6to4. Compared as bytes, as there are many ways to write one.
+     */
+    private static function isNative(string $address): bool
+    {
+        $bytes = (string) inet_pton($address);
+
+        return strlen($bytes) === 4 || (strlen($bytes) === 16 && (ord($bytes[0]) & 0xE0) === 0x20 && !str_starts_with($bytes, "\x20\x02"));
     }
 
     private static function failure(string $message): OAuthException
