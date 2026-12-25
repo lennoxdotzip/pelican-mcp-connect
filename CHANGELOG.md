@@ -19,6 +19,10 @@ All notable changes to this project will be documented in this file. Entries are
 
 * test against Pelican 1.0.1 too
 
+### Miscellaneous Chores
+
+* link to GitHub again instead of the Pelican Hub, where the plugin is not listed. New versions are on the releases page.
+
 ## [1.0.8]
 
 ### Code Refactoring

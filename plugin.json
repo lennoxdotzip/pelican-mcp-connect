@@ -5,8 +5,8 @@
     "version": "1.0.9",
     "description": "Connect Claude and other AI agents to all your servers: browser login, per-agent permissions, no API keys.",
     "category": "plugin",
-    "url": "https://pelican.dev/plugins/mcp-connect",
-    "update_url": "https://pelican.dev/plugins/mcp-connect/update.json",
+    "url": "https://github.com/lennoxdotzip/pelican-mcp-connect",
+    "update_url": null,
     "namespace": "Lennoxdotzip\\McpConnect",
     "class": "McpConnectPlugin",
     "panels": [
